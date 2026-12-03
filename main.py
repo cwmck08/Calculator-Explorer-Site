@@ -486,6 +486,20 @@ def learning_center(state: State) -> Page:
     ])
 
 @route
+def clear_history(state: State) -> Page:
+    '''
+    Clears all previously saved calculations from the history.
+
+    parameters:
+        state (State): stores website information and calculation history
+
+    returns:
+        The calculation history page (now empty)
+    '''
+    state.calculations = []
+    return calculation_history(state)
+    
+@route
 def calculation_history(state: State) -> Page:
     '''
     Displays previously completed calculations.
@@ -516,6 +530,9 @@ def calculation_history(state: State) -> Page:
         Header("Calculation History"),
         "Here are your previous calculations:",
         BulletedList(history_items),
+
+        Button("Clear History", "clear_history"),          # ← new button
+
         Button("Concentration Calculator", "concentration_calculator"),
         Button("Reaction Rate Calculator", "reaction_rate_calculator"),
         Button("Home", "index")
