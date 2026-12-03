@@ -1,0 +1,1222 @@
+here is my code for my comp sci projectIt looks like the code didn’t come through with your message.
+Please paste it here (or attach the file), and tell me what you’d like help with — debugging, explaining, improving, adding features, checking forfrom drafter import *
+from dataclasses import dataclass
+import math
+import matplotlib.pyplot as plt
+
+
+set_website_title("Concentration Explorer")
+set_site_information(
+    author="Carter McKissick",
+    description="Calculate concentration and average reaction rate easily using this simple website.",
+    sources="",
+    planning=[],
+    links=[]
+)
+hide_debug_information()
+
+@dataclass
+class Calculation:
+    calculation_type: str
+    initial_concentration: float
+    final_concentration: float
+    time: float
+    result: float
+    units: str
+
+
+@dataclass
+class State:
+    initial_concentration: float
+    rate_constant: float
+    elapsed_time: float
+    final_concentration: float
+    average_reaction_rate: float
+    calculations: list[Calculation]
+
+def concentration_formula(initial: float, rate: float, time: float) -> float:
+    '''
+    Calculates the final concentrationn
+    
+    parameters:
+    initial (float): The initial concentration in mol/L
+    rate (float): The rate constant for the reaction
+    time (float): The total time for the reaction in sec
+    
+    returns:
+    float: The final concentration in mol/L
+    
+    '''
+    return initial * math.exp(-rate * time)
+
+assert_equal(concentration_formula(1.0, 0.2, 5.0), 0.3679)
+assert_equal(concentration_formula(0.0, 0.2, 5.0), 0.0)
+assert_equal(concentration_formula(1.0, 1.0, 5.0), 0.0067)
+assert_equal(concentration_formula(1.0, 0.2, 0.0), 1.0)
+
+def reaction_rate_formula(initial: float, final: float, time: float) -> float:
+    '''
+    Calculates average reaction rate
+    
+    parameters:
+    initial (float): The initial concentration in mol/L
+    rate (float): The rate constant for the reaction
+    time (float): The total time for the reaction in sec
+    
+    returns:
+    float: The average reaction rate in mol/L sec
+    '''
+    if final > initial:
+        return 0.0
+    return (initial - final) / time
+
+assert_equal(reaction_rate_formula(0.8, 0.3, 10.0), 0.05)
+assert_equal(reaction_rate_formula(0.0, 0.3, 10.0), 0.0)
+assert_equal(reaction_rate_formula(2.5, 0.3, 4.0), 0.55)
+
+def valid_reaction_rate(initial: float, final: float, time: float) -> bool:
+    '''
+    Checks and sees whether inputed user numbers will cause in invalid reaction rate
+    
+    parameters:
+    initial (float): The initial concentration in mol/L
+    rate (float): The rate constant for the reaction
+    time (float): The total time for the reaction in sec
+    
+    returns:
+    bool: Whether reaction is valid, True, or invalid, False
+    '''
+
+    if initial <= 0:
+        return False
+    elif final < 0:
+        return False
+    elif final > initial:
+        return False
+    elif time <= 0:
+        return False
+    else:
+        return True
+    
+assert_equal(valid_reaction_rate(0.8, 0.3, 10.0), True)
+assert_equal(valid_reaction_rate(-1.0, 0.3, 10.0), False)
+assert_equal(valid_reaction_rate(0.8, -0.1, 10.0), False)
+assert_equal(valid_reaction_rate(0.2, 0.3, 10.0), False)
+assert_equal(valid_reaction_rate(0.8, 0.3, -2.0), False)
+
+def describe_calculation(calculation: Calculation) -> str:
+    '''
+    Creates the description of a saved calculation for calculation history
+    
+    parameters:
+    calculation (Calculation): All of the attributes of a calculation previously made
+    
+    returns:
+    str: The type of calculation performed, concentration or reaction rate, with the rounded answer and the units associated with the answer
+    '''
+    return (calculation.calculation_type + ": " + str(round(calculation.result, 4)) + " " + calculation.units)
+
+@route
+def index(state: State) -> Page:
+    '''
+    Displays the home page of the website
+    
+    Gives a brief introduction into the website and provides navigation buttons to access other pages
+    
+    parameters:
+    state(State): stores website information
+    
+    returns:
+    the homepage as a page
+    '''
+    
+    return Page(state, [
+        Header("Concentration Explorer"),
+
+        "Welcome to Concentration Explorer!",
+
+        "A website designed to help students "
+        "understand chemical reactions and concentration.",
+
+        Header("Explore the Website", 2),
+
+        Button("Concentration Calculator",
+               "concentration_calculator"),
+
+        Button("Reaction Rate Calculator",
+               "reaction_rate_calculator"),
+
+        Button("Concentration Graph",
+               "concentration_graph"),
+
+        Button("Learning Center",
+               "learning_center"),
+
+        Button("Calculation History",
+               "calculation_history"),
+
+        Button("Reaction Rate Examples",
+               "reaction_rate_examples")
+    ])
+
+@route
+def concentration_calculator(state: State) -> Page:
+    '''
+    Displays the concentration calculator page
+    
+    User enters initial concentration, reaction rate constant, and elapsed time
+    
+    parameters:
+    state(State): stores current calculator information
+    
+    returns:
+    A page containing concentration calculator inputs
+    '''
+    return Page(state, [
+        Header("Concentration Calculator"),
+
+        "Calculate how much of a reactant remains "
+        "after a certain amount of time.",
+
+        "\n Initial Concentration (mol/L):",
+
+        TextBox("initial", state.initial_concentration, "number"),
+
+        "\n Reaction Rate Constant:",
+
+        TextBox("rate", state.rate_constant, "number"),
+
+        "\n Elapsed Time (seconds):",
+
+        TextBox("time_value", state.elapsed_time, "number"),
+
+        Button("Calculate", "calculate_concentration"),
+
+        Button("Home", "index")
+    ])
+
+@route
+def calculate_concentration(state: State, initial: float, rate: float, time_value: float) -> Page:
+    '''
+    Calculates final concentration of a reactant
+    
+    Uses initial concentration, reaction rate constant, and elapsed time to calculate
+    final concentration and saves the calculation in the calculation history
+    
+    parameters:
+    state(State): stores website information
+    initial (float): The initial concentration in mol/L
+    rate (float): The rate constant for the reaction
+    time_value (float): The total time for the reaction in sec
+    
+    returns:
+    a page displaying calculation results
+    '''
+    if initial <= 0:
+        return Page(state, [
+            "Initial concentration must be greater than zero.",
+            Button("Try Again", "concentration_calculator")
+        ])
+
+    elif rate < 0:
+        return Page(state, [
+            "Reaction rate constant cannot be negative.",
+            Button("Try Again", "concentration_calculator")
+        ])
+
+    elif time_value < 0:
+        return Page(state, [
+            "Time cannot be negative.",
+            Button("Try Again", "concentration_calculator")
+        ])
+
+    state.initial_concentration = initial
+    state.rate_constant = rate
+    state.elapsed_time = time_value
+
+    state.final_concentration = concentration_formula(
+        initial, rate, time_value
+    )
+
+
+    state.calculations.append(
+        Calculation(
+            "Concentration",
+            initial,
+            state.final_concentration,
+            time_value,
+            state.final_concentration,
+            "mol/L"
+        )
+    )
+
+    return Page(state, [
+        Header("Concentration Results"),
+
+        "\n Initial Concentration: "
+        + str(initial) + " mol/L",
+
+        "\n Final Concentration: "
+        + str(round(state.final_concentration, 4))
+        + " mol/L",
+
+        "\n Elapsed Time: "
+        + str(time_value) + " seconds",
+
+        Button("View Graph", "concentration_graph"),
+
+        Button("View History", "calculation_history"),
+
+        Button("Calculate Again", "concentration_calculator"),
+
+        Button("Home", "index")
+    ])
+
+
+@route
+def reaction_rate_calculator(state: State) -> Page:
+    '''
+    Displays the reaction rate calculator page
+
+    User enters starting concentration, ending concentration, and elapsed time
+
+    parameters:
+    state(State): stores website information
+
+    returns:
+    A page containing reaction rate calculator input
+    '''
+    return Page(state, [
+        Header("Reaction Rate Calculator"),
+
+        TextBox("Starting Concentration (mol/L)", "starting_concentration"),
+TextBox("Ending Concentration (mol/L)", "ending_concentration"),
+TextBox("Reaction Time (seconds)", "reaction_time"),
+
+        Button("Calculate Reaction Rate",
+               "calculate_reaction_rate"),
+
+        Button("Home", "index")
+    ])
+
+@route
+def calculate_reaction_rate(state: State, starting_concentration: float, ending_concentration: float, reaction_time: float) -> Page:
+    '''
+    Calculates average reaction rate of a reactant
+    
+    Checks whether entered values are valid, calculates the average reaction rate, and saves calculation in the history
+    
+    parameters:
+        state(State): stores website information
+        starting_concentration (float): The starting concentration in mol/L
+        ending_concentration (float): The ending concentration in mol/L
+        reaction_time (float): Time it takes for the reaction to occur)
+    
+    returns:
+    A page displaying the reaction rate or an error
+    '''
+
+    if not valid_reaction_rate(
+        starting_concentration, ending_concentration, reaction_time
+    ):
+        return Page(state, [
+            "Please enter valid reaction rate values.",
+
+            Button("Try Again", "reaction_rate_calculator")
+        ])
+
+
+    state.average_reaction_rate = reaction_rate_formula(
+        starting_concentration, ending_concentration, reaction_time
+    )
+
+
+    state.calculations.append(
+        Calculation(
+            "Reaction Rate",
+            starting_concentration,
+            ending_concentration,
+            reaction_time,
+            state.average_reaction_rate,
+            "mol/L/s"
+        )
+    )
+
+    return Page(state, [
+        Header("Reaction Rate Results"),
+
+        "Starting Concentration: "
+        + str(starting_concentration) + " mol/L",
+
+        "\n Ending Concentration: "
+        + str(ending_concentration) + " mol/L",
+
+        "\n Time Elapsed: "
+        + str(reaction_time) + " seconds",
+
+        "\n Average Reaction Rate: "
+        + str(round(state.average_reaction_rate, 4))
+        + " mol/L/s",
+
+        Button("Calculate Again", "reaction_rate_calculator"),
+
+        Button("View History", "calculation_history"),
+
+        Button("Home", "index")
+    ])
+
+@route
+def concentration_graph(state: State) -> Page:
+    '''
+    Creates a graph showing concentration changes over time
+    
+    Uses initial concentration, rate constant, and elapsed time to generate concentration values
+    
+    parameters:
+    state(State): Stores calculator information
+    
+    returns:
+    a page displaying the concentration graph
+    '''
+    times = []
+    concentrations = []
+
+    for step in range(11):
+
+        point_time = state.elapsed_time * step / 10
+
+        point_concentration = concentration_formula(
+            state.initial_concentration,
+            state.rate_constant,
+            point_time
+        )
+
+        times.append(point_time)
+        concentrations.append(point_concentration)
+
+    plt.figure()
+
+    plt.plot(times, concentrations, marker="o")
+
+    plt.xlabel("Time (seconds)")
+    plt.ylabel("Concentration (mol/L)")
+
+    plt.title("Concentration Over Time")
+
+    plt.grid(True)
+
+    return Page(state, [
+        Header("Concentration Graph"),
+
+        "This graph shows how concentration changes over time.",
+
+        MatPlotLibPlot(),
+
+        Button("Calculator", "concentration_calculator"),
+
+        Button("Home", "index")
+    ])
+
+@route
+def learning_center(state: State) -> Page:
+    '''
+    displays education information about concentration and reaction rates
+    
+    parameters:
+    state(State): stores the website information
+    
+    returns:
+    a page containing chemistry information
+    '''
+    return Page(state, [
+        Header("Learning Center"),
+
+        Header("What is Concentration?", 2),
+
+        "Concentration measures how much of a substance "
+        "is present in a given volume.",
+
+        Header("What is Reaction Rate?", 2),
+
+        "Reaction rate measures how quickly reactants "
+        "are consumed or products are formed.",
+
+        Header("What is a Rate Constant?", 2),
+
+        "The rate constant describes the speed of a reaction "
+        "under specified conditions.",
+
+        Header("First-Order Reaction Equation", 2),
+
+        "[A]t = [A]0 * e^(-kt)",
+
+        "This equation calculates concentration over time "
+        "for a first-order reaction.",
+
+        Header("Average Reaction Rate Equation", 2),
+
+        "Rate = (Initial Concentration - Final Concentration) "
+        "/ Time Elapsed",
+
+        Button("Concentration Calculator",
+               "concentration_calculator"),
+
+        Button("Reaction Rate Calculator",
+               "reaction_rate_calculator"),
+
+        Button("Home", "index")
+    ])
+
+@route
+def calculation_history(state: State) -> Page:
+    '''
+    Displays previously completed calculations
+    
+    parameters:
+    state(State): stores website information and calculation history
+    
+    returns:
+    a page displaying previous calculations
+    '''
+
+    history_items = []
+
+    for calculation in state.calculations:
+
+        history_items.append(
+            describe_calculation(calculation)
+        )
+
+    if len(state.calculations) == 0:
+        return Page(state, [
+            Header("Calculation History"),
+
+            "You have not completed any calculations yet.",
+
+            Button("Concentration Calculator",
+                   "concentration_calculator"),
+
+            Button("Reaction Rate Calculator",
+                   "reaction_rate_calculator"),
+
+            Button("Home", "index")
+        ])
+
+    return Page(state, [
+        Header("Calculation History"),
+
+        "Here are your previous calculations:",
+
+        BulletedList(history_items),
+
+        Button("Concentration Calculator",
+               "concentration_calculator"),
+
+        Button("Reaction Rate Calculator",
+               "reaction_rate_calculator"),
+
+        Button("Home", "index")
+    ])
+
+@route
+def reaction_rate_examples(state: State) -> Page:
+    '''
+    displays examples of average reaction rate problems
+    
+    parameters:
+    state(State): stores the website information
+    
+    returns:
+    a page containing reaction rate examples
+    '''
+    return Page(state, [
+        Header("Reaction Rate Examples"),
+
+        "Learn how to calculate average reaction rate "
+        "using these examples.",
+
+        Header("Formula", 2),
+
+        "Rate = (Initial Concentration - Final Concentration) "
+        "/ Time Elapsed",
+
+        Header("Example 1", 2),
+
+        "Initial Concentration: 0.80 mol/L",
+        "Final Concentration: 0.30 mol/L",
+        "Time Elapsed: 10 seconds",
+        "Calculation: (0.80 - 0.30) / 10",
+        "Answer: 0.05 mol/L/s",
+
+        Header("Example 2", 2),
+
+        "Initial Concentration: 1.20 mol/L",
+        "Final Concentration: 0.60 mol/L",
+        "Time Elapsed: 5 seconds",
+        "Calculation: (1.20 - 0.60) / 5",
+        "Answer: 0.12 mol/L/s",
+
+        Header("Example 3", 2),
+
+        "Initial Concentration: 2.00 mol/L",
+        "Final Concentration: 1.50 mol/L",
+        "Time Elapsed: 5 seconds",
+        "Calculation: (2.00 - 1.50) / 5",
+        "Answer: 0.10 mol/L/s",
+
+        Header("Try It Yourself", 2),
+
+        "Ready to calculate your own reaction rate?",
+
+        Button("Reaction Rate Calculator",
+               "reaction_rate_calculator"),
+
+        Button("Home", "index")
+    ])
+
+#assert_equal tests for routes
+
+#tests for index
+test_state = State(1.0, 0.2, 5.0, 0.3679, 0.0, [])
+
+assert_has(index(test_state), "Concentration Explorer")
+
+assert_has(index(test_state), Button(
+    "Reaction Rate Calculator",
+    "reaction_rate_calculator"
+))
+
+#test for concentration_calculator
+test_state = State(1.0, 0.2, 5.0, 0.3679, 0.0, [])
+
+result = calculate_concentration(test_state, 1.0, 0.2, 5.0)
+
+assert_state(result, State(1.0, 0.2, 5.0, 0.3679, 0.0,
+        [Calculation(
+        "Concentration",
+        1.0,
+        0.3679,
+        5.0,
+        0.3679,
+        "mol/L"
+    )]
+))
+
+#test for calculate_concentration
+test_state = State(1.0, 0.2, 5.0, 0.0, 0.0, [])
+
+result = calculate_concentration(
+    test_state, 1.0, 0.2, 5.0
+)
+
+assert_equal(
+    round(test_state.final_concentration, 4),
+    0.3679
+)
+
+assert_equal(len(test_state.calculations), 1)
+
+#test for reaction rate calculator
+test_state = State(1.0, 0.2, 5.0, 0.3679, 0.0, [])
+
+result = calculate_reaction_rate(test_state, 0.8, 0.3, 10.0)
+
+assert_state(result, State(1.0, 0.2, 5.0, 0.3679, 0.05,
+    [Calculation(
+        "Reaction Rate",
+        0.8,
+        0.3,
+        10.0,
+        0.05,
+        "mol/L/s"
+    )]
+))
+
+#test for calculate_reaction_rate
+test_state = State(1.0, 0.2, 5.0, 0.0, 0.0, [])
+
+result = calculate_reaction_rate(
+    test_state, 0.8, 0.3, 10.0
+)
+
+assert_equal(
+    test_state.average_reaction_rate,
+    0.05
+)
+
+assert_equal(len(test_state.calculations), 1)
+
+#test for calculation_history
+test_state = State(1.0, 0.2, 5.0, 0.0, 0.0, [])
+
+assert_has(
+    calculation_history(test_state),
+    "You have not completed any calculations yet."
+)
+
+start_server(State(
+    1.0,
+    0.2,
+    5.0,
+    0.3679,
+    0.0,
+    []
+))Your Concentration Explorer project is a solid multi-page web app using the drafter library. The overall structure (State + Calculation dataclasses, routes, history tracking, learning center, examples, and matplotlib graph) is well organized for a CS project.
+Here’s a focused review of the main issues and strengths:
+Critical Bug: Reaction Rate Calculator Inputs
+In reaction_rate_calculator, the TextBox calls are incorrect compared to the working ones in the concentration calculator:
+PythonTextBox("Starting Concentration (mol/L)", "starting_concentration"),
+TextBox("Ending Concentration (mol/L)", "ending_concentration"),
+TextBox("Reaction Time (seconds)", "reaction_time"),
+The working pattern (from concentration calculator) is:
+PythonTextBox("initial", state.initial_concentration, "number")
+You need to match the expected signature (name, current value, type). Right now those three fields will almost certainly not work correctly.
+Other Notable Issues
+
+Docstring mismatches
+reaction_rate_formula docstring still talks about a “rate” parameter.
+Several functions say “rate” when they mean final concentration.
+Minor typos: “concentrationn”, “inputed”.
+
+Graph page
+It always uses whatever is currently in state (defaults if the user never ran a calculation).
+Consider adding a message when the graph is using default values, or forcing the user to calculate first.
+
+Floating-point assertions
+concentration_formula(1.0, 0.2, 5.0) is e^{-1} ≈ 0.367879.... Asserting 0.3679 is fine for display purposes, but be aware of rounding if the autograder is strict.
+
+Missing quality-of-life features (not bugs, but common expectations)
+No way to clear the calculation history
+Reaction rate calculator doesn’t pre-fill previous values from state
+Graph doesn’t show the rate constant that was used
+
+
+What’s Working Well
+
+Clean separation of pure calculation functions + validation
+Good use of @dataclass for State and Calculation
+History tracking with describe_calculation
+Multiple navigation paths and a learning center
+Assertions cover the core math and some route behavior
+First-order kinetics formula is correct
+
+
+What would you like me to do next?
+Possible options:
+
+Fix the broken TextBoxes + clean up the docstrings
+Improve the graph page / add better defaults
+Add a “Clear History” button
+Make the reaction rate calculator also remember previous inputs
+Help you prepare it for submission / add more tests
+Explain any specific part of the code
+
+Just tell me what you need.can you fix the broken TextBoxes and clean up the doc stringsHere’s the fixed version of the two areas you asked for.
+1. Fixed reaction_rate_calculator (TextBoxes)
+Python@route
+def reaction_rate_calculator(state: State) -> Page:
+    '''
+    Displays the reaction rate calculator page.
+
+    User enters starting concentration, ending concentration, and elapsed time.
+
+    parameters:
+        state (State): stores website information
+
+    returns:
+        A page containing the reaction rate calculator inputs
+    '''
+    return Page(state, [
+        Header("Reaction Rate Calculator"),
+
+        "Calculate the average reaction rate of a reactant.",
+
+        "\n Starting Concentration (mol/L):",
+        TextBox("starting_concentration", state.initial_concentration, "number"),
+
+        "\n Ending Concentration (mol/L):",
+        TextBox("ending_concentration", state.final_concentration, "number"),
+
+        "\n Reaction Time (seconds):",
+        TextBox("reaction_time", state.elapsed_time, "number"),
+
+        Button("Calculate Reaction Rate", "calculate_reaction_rate"),
+
+        Button("Home", "index")
+    ])
+2. Cleaned-up Docstrings
+I fixed typos, made the parameter descriptions accurate, and standardized the style.
+Pythondef concentration_formula(initial: float, rate: float, time: float) -> float:
+    '''
+    Calculates the final concentration of a reactant for a first-order reaction.
+
+    parameters:
+        initial (float): The initial concentration in mol/L
+        rate (float): The rate constant for the reaction
+        time (float): The total time for the reaction in seconds
+
+    returns:
+        float: The final concentration in mol/L
+    '''
+    return initial * math.exp(-rate * time)
+
+
+def reaction_rate_formula(initial: float, final: float, time: float) -> float:
+    '''
+    Calculates the average reaction rate.
+
+    parameters:
+        initial (float): The initial concentration in mol/L
+        final (float): The final concentration in mol/L
+        time (float): The total time for the reaction in seconds
+
+    returns:
+        float: The average reaction rate in mol/L·s
+    '''
+    if final > initial:
+        return 0.0
+    return (initial - final) / time
+
+
+def valid_reaction_rate(initial: float, final: float, time: float) -> bool:
+    '''
+    Checks whether the provided values will produce a valid reaction rate.
+
+    parameters:
+        initial (float): The initial concentration in mol/L
+        final (float): The final concentration in mol/L
+        time (float): The total time for the reaction in seconds
+
+    returns:
+        bool: True if the values are valid, False otherwise
+    '''
+    if initial <= 0:
+        return False
+    elif final < 0:
+        return False
+    elif final > initial:
+        return False
+    elif time <= 0:
+        return False
+    else:
+        return True
+
+
+def describe_calculation(calculation: Calculation) -> str:
+    '''
+    Creates a readable description of a saved calculation for the history page.
+
+    parameters:
+        calculation (Calculation): A previously completed calculation
+
+    returns:
+        str: A string containing the calculation type, rounded result, and units
+    '''
+    return (calculation.calculation_type + ": " + 
+            str(round(calculation.result, 4)) + " " + calculation.units)
+Would you like me to also clean up the route docstrings (the longer ones for index, calculate_concentration, etc.) in the same style?yes please clean up the route docstrings in the same styleHere’s a cleaned-up version of all the route docstrings in the same consistent style:
+Python@route
+def index(state: State) -> Page:
+    '''
+    Displays the home page of the website.
+
+    Provides a brief introduction and navigation buttons to the other pages.
+
+    parameters:
+        state (State): stores website information
+
+    returns:
+        The homepage as a Page
+    '''
+
+
+@route
+def concentration_calculator(state: State) -> Page:
+    '''
+    Displays the concentration calculator page.
+
+    Allows the user to enter initial concentration, rate constant, and elapsed time.
+
+    parameters:
+        state (State): stores current calculator information
+
+    returns:
+        A page containing the concentration calculator inputs
+    '''
+
+
+@route
+def calculate_concentration(state: State, initial: float, rate: float, time_value: float) -> Page:
+    '''
+    Calculates the final concentration of a reactant.
+
+    Uses the initial concentration, rate constant, and elapsed time. 
+    Saves the calculation in the history.
+
+    parameters:
+        state (State): stores website information
+        initial (float): The initial concentration in mol/L
+        rate (float): The rate constant for the reaction
+        time_value (float): The total time for the reaction in seconds
+
+    returns:
+        A page displaying the calculation results
+    '''
+
+
+@route
+def reaction_rate_calculator(state: State) -> Page:
+    '''
+    Displays the reaction rate calculator page.
+
+    Allows the user to enter starting concentration, ending concentration, and reaction time.
+
+    parameters:
+        state (State): stores website information
+
+    returns:
+        A page containing the reaction rate calculator inputs
+    '''
+
+
+@route
+def calculate_reaction_rate(state: State, starting_concentration: float, 
+                            ending_concentration: float, reaction_time: float) -> Page:
+    '''
+    Calculates the average reaction rate of a reactant.
+
+    Validates the input values, performs the calculation, and saves it to the history.
+
+    parameters:
+        state (State): stores website information
+        starting_concentration (float): The starting concentration in mol/L
+        ending_concentration (float): The ending concentration in mol/L
+        reaction_time (float): The time it takes for the reaction to occur in seconds
+
+    returns:
+        A page displaying the reaction rate result or an error message
+    '''
+
+
+@route
+def concentration_graph(state: State) -> Page:
+    '''
+    Creates a graph showing how concentration changes over time.
+
+    Uses the current initial concentration, rate constant, and elapsed time 
+    stored in the state to generate the data points.
+
+    parameters:
+        state (State): stores calculator information
+
+    returns:
+        A page displaying the concentration graph
+    '''
+
+
+@route
+def learning_center(state: State) -> Page:
+    '''
+    Displays educational information about concentration and reaction rates.
+
+    parameters:
+        state (State): stores the website information
+
+    returns:
+        A page containing chemistry explanations and formulas
+    '''
+
+
+@route
+def calculation_history(state: State) -> Page:
+    '''
+    Displays previously completed calculations.
+
+    parameters:
+        state (State): stores website information and calculation history
+
+    returns:
+        A page showing the list of previous calculations
+    '''
+
+
+@route
+def reaction_rate_examples(state: State) -> Page:
+    '''
+    Displays example problems for calculating average reaction rate.
+
+    parameters:
+        state (State): stores the website information
+
+    returns:
+        A page containing worked reaction rate examples
+    '''
+Would you like me to also give you the full corrected file with everything combined (fixed TextBoxes + all cleaned docstrings), or is this enough for now?can you improve the graph page/ add better defaultsHere’s an improved version of the graph page with better defaults, clearer information, and a nicer plot:
+Python@route
+def concentration_graph(state: State) -> Page:
+    '''
+    Creates a graph showing how concentration changes over time.
+
+    Uses the current initial concentration, rate constant, and elapsed time 
+    stored in the state to generate the data points. Falls back to sensible 
+    default values if the user has not yet performed a calculation.
+
+    parameters:
+        state (State): stores calculator information
+
+    returns:
+        A page displaying the concentration graph
+    '''
+    # Use better defaults if the user hasn't calculated anything yet
+    initial = state.initial_concentration if state.initial_concentration > 0 else 1.0
+    rate = state.rate_constant if state.rate_constant >= 0 else 0.2
+    total_time = state.elapsed_time if state.elapsed_time > 0 else 10.0
+
+    times = []
+    concentrations = []
+
+    # Generate more points for a smoother curve
+    steps = 21
+    for step in range(steps):
+        point_time = total_time * step / (steps - 1)
+        point_concentration = concentration_formula(initial, rate, point_time)
+        times.append(point_time)
+        concentrations.append(point_concentration)
+
+    plt.figure(figsize=(8, 5))
+    plt.plot(times, concentrations, marker="o", markersize=4, linewidth=2, color="#1f77b4")
+    plt.xlabel("Time (seconds)")
+    plt.ylabel("Concentration (mol/L)")
+    plt.title(f"Concentration Over Time\n[A]₀ = {initial} mol/L,  k = {rate},  t = {total_time} s")
+    plt.grid(True, linestyle="--", alpha=0.7)
+    plt.tight_layout()
+
+    # Helpful message depending on whether real data was used
+    if state.elapsed_time <= 0 or state.initial_concentration <= 0:
+        info_message = ("Showing default example values. "
+                        "Go to the Concentration Calculator to graph your own data.")
+    else:
+        info_message = (f"Graphing: Initial = {initial} mol/L, "
+                        f"Rate Constant = {rate}, Time = {total_time} s")
+
+    return Page(state, [
+        Header("Concentration Graph"),
+
+        info_message,
+
+        MatPlotLibPlot(),
+
+        "This graph shows the exponential decay of concentration "
+        "for a first-order reaction: [A]ₜ = [A]₀ · e^(-kt)",
+
+        Button("Calculate New Values", "concentration_calculator"),
+        Button("Home", "index")
+    ])
+What improved:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+AreaImprovementDefaultsFalls back to sensible values (1.0 mol/L, k=0.2, 10 s) instead of broken zerosMore points21 points instead of 11 → smoother curvePlot qualityBetter size, markers, grid, dynamic title with the actual parametersUser feedbackClear message telling the user whether they're seeing real or default dataNavigationButton text changed to "Calculate New Values"Educational valueShows the first-order equation under the graph
+Would you like me to also update the starting State(...) at the bottom of the file to match these better defaults?You're right — in Drafter, just putting each string on a new line often still looks cramped.
+Here’s a version with extra blank lines so everything is more clearly separated:
+Python@route
+def reaction_rate_examples(state: State) -> Page:
+    '''
+    Displays example problems for calculating average reaction rate.
+
+    parameters:
+        state (State): stores the website information
+
+    returns:
+        A page containing worked reaction rate examples
+    '''
+    return Page(state, [
+        Header("Reaction Rate Examples"),
+
+        "Learn how to calculate average reaction rate with these step-by-step examples.",
+
+        Header("Formula", 2),
+        "Rate = (Initial Concentration − Final Concentration) / Time Elapsed",
+        "Units: mol/L/s",
+
+        "",  # blank line
+
+        Header("Example 1", 2),
+        "Initial Concentration: 0.80 mol/L",
+        "Final Concentration: 0.30 mol/L",
+        "Time Elapsed: 10 seconds",
+        "",
+        "Calculation: (0.80 − 0.30) / 10",
+        "Answer: 0.05 mol/L/s",
+
+        "",  # blank line
+
+        Header("Example 2", 2),
+        "Initial Concentration: 1.20 mol/L",
+        "Final Concentration: 0.60 mol/L",
+        "Time Elapsed: 5 seconds",
+        "",
+        "Calculation: (1.20 − 0.60) / 5",
+        "Answer: 0.12 mol/L/s",
+
+        "",  # blank line
+
+        Header("Example 3", 2),
+        "Initial Concentration: 2.00 mol/L",
+        "Final Concentration: 1.50 mol/L",
+        "Time Elapsed: 5 seconds",
+        "",
+        "Calculation: (2.00 − 1.50) / 5",
+        "Answer: 0.10 mol/L/s",
+
+        "",  # blank line
+
+        Header("Try It Yourself", 2),
+        "Ready to calculate your own reaction rate?",
+
+        Button("Go to Reaction Rate Calculator", "reaction_rate_calculator"),
+        Button("Home", "index")
+    ])
+The empty strings ("") create actual visual space between the sections.
+Try this version — it should look noticeably more spaced out than before.no like spaceing between initial concentration values etcGot it — you want more space between each individual line (Initial Concentration, Final Concentration, Time, etc.).
+Here’s the version with blank lines between every piece of information:
+Python@route
+def reaction_rate_examples(state: State) -> Page:
+    '''
+    Displays example problems for calculating average reaction rate.
+
+    parameters:
+        state (State): stores the website information
+
+    returns:
+        A page containing worked reaction rate examples
+    '''
+    return Page(state, [
+        Header("Reaction Rate Examples"),
+
+        "Learn how to calculate average reaction rate with these step-by-step examples.",
+
+        Header("Formula", 2),
+        "Rate = (Initial Concentration − Final Concentration) / Time Elapsed",
+        "Units: mol/L/s",
+
+        Header("Example 1", 2),
+        "Initial Concentration: 0.80 mol/L",
+        "",
+        "Final Concentration: 0.30 mol/L",
+        "",
+        "Time Elapsed: 10 seconds",
+        "",
+        "Calculation: (0.80 − 0.30) / 10",
+        "",
+        "Answer: 0.05 mol/L/s",
+
+        Header("Example 2", 2),
+        "Initial Concentration: 1.20 mol/L",
+        "",
+        "Final Concentration: 0.60 mol/L",
+        "",
+        "Time Elapsed: 5 seconds",
+        "",
+        "Calculation: (1.20 − 0.60) / 5",
+        "",
+        "Answer: 0.12 mol/L/s",
+
+        Header("Example 3", 2),
+        "Initial Concentration: 2.00 mol/L",
+        "",
+        "Final Concentration: 1.50 mol/L",
+        "",
+        "Time Elapsed: 5 seconds",
+        "",
+        "Calculation: (2.00 − 1.50) / 5",
+        "",
+        "Answer: 0.10 mol/L/s",
+
+        Header("Try It Yourself", 2),
+        "Ready to calculate your own reaction rate?",
+
+        Button("Go to Reaction Rate Calculator", "reaction_rate_calculator"),
+        Button("Home", "index")
+    ])
+This puts a blank line after almost every single value so they are clearly separated. Try this one.it didn't do anything, would adding \n do anythingNo — putting \n inside the strings usually does not create extra vertical space in Drafter.
+Drafter turns each string into its own HTML paragraph, and browsers collapse extra newlines/whitespace. That’s why the empty "" also didn’t help much.
+Better options that actually work in Drafter:
+Option 1 (Recommended) — Group the information more clearly with stronger visual structure:
+PythonHeader("Example 1", 2),
+"Given:",
+"• Initial Concentration: 0.80 mol/L",
+"• Final Concentration: 0.30 mol/L",
+"• Time Elapsed: 10 seconds",
+"",
+"Calculation: (0.80 − 0.30) / 10 = 0.05 mol/L/s",
+Option 2 — Put everything in one block per example (sometimes looks cleaner):
+PythonHeader("Example 1", 2),
+"Initial Concentration: 0.80 mol/L\nFinal Concentration: 0.30 mol/L\nTime Elapsed: 10 seconds\n\nCalculation: (0.80 − 0.30) / 10\nAnswer: 0.05 mol/L/s",
+Would you like me to rewrite the whole examples page using Option 1 (bullet points)? It usually looks the cleanest in Drafter.option 2 pleaseHere’s the full page using Option 2 (everything in one block per example):
+Python@route
+def reaction_rate_examples(state: State) -> Page:
+    '''
+    Displays example problems for calculating average reaction rate.
+
+    parameters:
+        state (State): stores the website information
+
+    returns:
+        A page containing worked reaction rate examples
+    '''
+    return Page(state, [
+        Header("Reaction Rate Examples"),
+
+        "Learn how to calculate average reaction rate with these step-by-step examples.",
+
+        Header("Formula", 2),
+        "Rate = (Initial Concentration − Final Concentration) / Time Elapsed\nUnits: mol/L/s",
+
+        Header("Example 1", 2),
+        "Initial Concentration: 0.80 mol/L\nFinal Concentration: 0.30 mol/L\nTime Elapsed: 10 seconds\n\nCalculation: (0.80 − 0.30) / 10\nAnswer: 0.05 mol/L/s",
+
+        Header("Example 2", 2),
+        "Initial Concentration: 1.20 mol/L\nFinal Concentration: 0.60 mol/L\nTime Elapsed: 5 seconds\n\nCalculation: (1.20 − 0.60) / 5\nAnswer: 0.12 mol/L/s",
+
+        Header("Example 3", 2),
+        "Initial Concentration: 2.00 mol/L\nFinal Concentration: 1.50 mol/L\nTime Elapsed: 5 seconds\n\nCalculation: (2.00 − 1.50) / 5\nAnswer: 0.10 mol/L/s",
+
+        Header("Try It Yourself", 2),
+        "Ready to calculate your own reaction rate?",
+
+        Button("Go to Reaction Rate Calculator", "reaction_rate_calculator"),
+        Button("Home", "index")
+    ])
+Replace your current function with this one and it should keep the line breaks inside each example.that worksGreat, glad that worked!
+Would you like to improve anything else on the site, or are you good for now?
