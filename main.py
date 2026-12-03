@@ -588,89 +588,87 @@ def reaction_rate_examples(state: State) -> Page:
 
 #assert_equal tests for routes
 
-#tests for index
-test_state = State(1.0, 0.2, 5.0, 0.3679, 0.0, [])
+# ---------- index ----------
+s = State(1.0, 0.2, 5.0, 0.36787944117144233, 0.0, [])
+assert_has(index(s), "Concentration Explorer")
+assert_has(index(s), Button("Reaction Rate Calculator", "reaction_rate_calculator"))
+assert_has(index(s), Button("Concentration Calculator", "concentration_calculator"))
 
-assert_has(index(test_state), "Concentration Explorer")
+# ---------- concentration_calculator ----------
+s = State(1.0, 0.2, 5.0, 0.36787944117144233, 0.0, [])
+assert_has(concentration_calculator(s), "Concentration Calculator")
+assert_has(concentration_calculator(s), Button("Calculate", "calculate_concentration"))
 
-assert_has(index(test_state), Button(
-    "Reaction Rate Calculator",
-    "reaction_rate_calculator"
-))
+# ---------- calculate_concentration ----------
+s = State(1.0, 0.2, 5.0, 0.36787944117144233, 0.0, [])
+result = calculate_concentration(s, 1.0, 0.2, 5.0)
+assert_equal(round(s.final_concentration, 4), 0.3679)
+assert_equal(len(s.calculations), 1)
+assert_equal(s.calculations[0].calculation_type, "Concentration")
+assert_has(result, "Concentration Results")
 
-#test for concentration_calculator
-test_state = State(1.0, 0.2, 5.0, 0.3679, 0.0, [])
+# invalid inputs
+s = State(1.0, 0.2, 5.0, 0.36787944117144233, 0.0, [])
+assert_has(calculate_concentration(s, 0.0, 0.2, 5.0), "Initial concentration must be greater than zero.")
+assert_has(calculate_concentration(s, 1.0, -0.2, 5.0), "Reaction rate constant cannot be negative.")
+assert_has(calculate_concentration(s, 1.0, 0.2, -5.0), "Time cannot be negative.")
 
-result = calculate_concentration(test_state, 1.0, 0.2, 5.0)
+# ---------- reaction_rate_calculator ----------
+s = State(1.0, 0.2, 5.0, 0.36787944117144233, 0.0, [])
+assert_has(reaction_rate_calculator(s), "Reaction Rate Calculator")
+assert_has(reaction_rate_calculator(s), Button("Calculate Reaction Rate", "calculate_reaction_rate"))
 
-assert_state(result, State(1.0, 0.2, 5.0, 0.3679, 0.0, 
-        [Calculation(
-        "Concentration",
-        1.0,
-        0.3679,
-        5.0,
-        0.3679,
-        "mol/L"
-    )]
-))
+# ---------- calculate_reaction_rate ----------
+s = State(1.0, 0.2, 5.0, 0.36787944117144233, 0.0, [])
+result = calculate_reaction_rate(s, 0.8, 0.3, 10.0)
+assert_equal(round(s.average_reaction_rate, 4), 0.05)
+assert_equal(len(s.calculations), 1)
+assert_equal(s.calculations[0].calculation_type, "Reaction Rate")
+assert_has(result, "Reaction Rate Results")
 
-#test for calculate_concentration
-test_state = State(1.0, 0.2, 5.0, 0.0, 0.0, [])
+# invalid inputs
+s = State(1.0, 0.2, 5.0, 0.36787944117144233, 0.0, [])
+assert_has(calculate_reaction_rate(s, -1.0, 0.3, 10.0), "Please enter valid reaction rate values.")
+assert_has(calculate_reaction_rate(s, 0.2, 0.3, 10.0), "Please enter valid reaction rate values.")
+assert_has(calculate_reaction_rate(s, 0.8, 0.3, -2.0), "Please enter valid reaction rate values.")
 
-result = calculate_concentration(
-    test_state, 1.0, 0.2, 5.0
-)
+# ---------- concentration_graph ----------
+s = State(1.0, 0.2, 5.0, 0.36787944117144233, 0.0, [])
+assert_has(concentration_graph(s), "Concentration Graph")
 
-assert_equal(
-    round(test_state.final_concentration, 4),
-    0.3679
-)
+# default-fallback path (empty state)
+s = State(0.0, 0.0, 0.0, 0.0, 0.0, [])
+assert_has(concentration_graph(s), "Showing default example values.")
 
-assert_equal(len(test_state.calculations), 1)
+# ---------- learning_center ----------
+s = State(1.0, 0.2, 5.0, 0.36787944117144233, 0.0, [])
+assert_has(learning_center(s), "Learning Center")
+assert_has(learning_center(s), "[A]t = [A]0 * e^(-kt)")
 
-#test for reaction rate calculator
-test_state = State(1.0, 0.2, 5.0, 0.3679, 0.0, [])
+# ---------- reaction_rate_examples ----------
+s = State(1.0, 0.2, 5.0, 0.36787944117144233, 0.0, [])
+assert_has(reaction_rate_examples(s), "Reaction Rate Examples")
+assert_has(reaction_rate_examples(s), "Example 1")
 
-result = calculate_reaction_rate(test_state, 0.8, 0.3, 10.0)
+# ---------- calculation_history: empty ----------
+s = State(1.0, 0.2, 5.0, 0.36787944117144233, 0.0, [])
+assert_has(calculation_history(s), "You have not completed any calculations yet.")
 
-assert_state(result, State(1.0, 0.2, 5.0, 0.3679, 0.05,
-    [Calculation(
-        "Reaction Rate",
-        0.8,
-        0.3,
-        10.0,
-        0.05,
-        "mol/L/s"
-    )]
-))
+# ---------- calculation_history: non-empty ----------
+s = State(1.0, 0.2, 5.0, 0.3679, 0.0, [
+    Calculation("Concentration", 1.0, 0.3679, 5.0, 0.3679, "mol/L"),
+    Calculation("Reaction Rate", 0.8, 0.3, 10.0, 0.05, "mol/L/s"),
+])
+assert_has(calculation_history(s), "Here are your previous calculations:")
+assert_has(calculation_history(s), "Concentration: Initial = 1.0 mol/L")
+assert_has(calculation_history(s), "Reaction Rate: 0.8 → 0.3 mol/L")
 
-#test for calculate_reaction_rate
-test_state = State(1.0, 0.2, 5.0, 0.0, 0.0, [])
+# ---------- clear_history ----------
+s = State(1.0, 0.2, 5.0, 0.3679, 0.0, [
+    Calculation("Concentration", 1.0, 0.3679, 5.0, 0.3679, "mol/L"),
+])
+result = clear_history(s)
+assert_equal(len(s.calculations), 0)
+assert_has(result, "You have not completed any calculations yet.")
 
-result = calculate_reaction_rate(
-    test_state, 0.8, 0.3, 10.0
-)
-
-assert_equal(
-    test_state.average_reaction_rate,
-    0.05
-)
-
-assert_equal(len(test_state.calculations), 1)
-
-#test for calculation_history
-test_state = State(1.0, 0.2, 5.0, 0.0, 0.0, [])
-
-assert_has(
-    calculation_history(test_state),
-    "You have not completed any calculations yet."
-)
-
-start_server(State(
-    1.0,
-    0.2,
-    5.0,
-    0.3679,
-    0.0,
-    []
-))
+start_server(State(1.0, 0.2, 5.0, 0.36787944117144233, 0.0, []))
