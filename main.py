@@ -35,15 +35,15 @@ class State:
 
 def concentration_formula(initial: float, rate: float, time: float) -> float:
     '''
-    Calculates the final concentrationn
+    Calculates the final concentration of a reactant for a first-order reaction
     
     parameters:
-    initial (float): The initial concentration in mol/L
-    rate (float): The rate constant for the reaction
-    time (float): The total time for the reaction in sec
+        initial (float): The initial concentration in mol/L
+        rate (float): The rate constant for the reaction
+        time (float): The total time for the reaction in seconds
     
     returns:
-    float: The final concentration in mol/L
+        float: The final concentration in mol/L
     
     '''
     return initial * math.exp(-rate * time)
@@ -58,12 +58,12 @@ def reaction_rate_formula(initial: float, final: float, time: float) -> float:
     Calculates average reaction rate
     
     parameters:
-    initial (float): The initial concentration in mol/L
-    rate (float): The rate constant for the reaction
-    time (float): The total time for the reaction in sec
+        initial (float): The initial concentration in mol/L
+        final (float): The final concentration in mol/L
+        time (float): The total time for the reaction in seconds
     
     returns:
-    float: The average reaction rate in mol/L sec
+        float: The average reaction rate in mol/L ⋅ sec
     '''
     if final > initial:
         return 0.0
@@ -75,15 +75,15 @@ assert_equal(reaction_rate_formula(2.5, 0.3, 4.0), 0.55)
 
 def valid_reaction_rate(initial: float, final: float, time: float) -> bool:
     '''
-    Checks and sees whether inputed user numbers will cause in invalid reaction rate
+    Checks whether the provided values will produce a valid reaction rate
     
     parameters:
-    initial (float): The initial concentration in mol/L
-    rate (float): The rate constant for the reaction
-    time (float): The total time for the reaction in sec
+        initial (float): The initial concentration in mol/L
+        rate (float): The final concentration in mol/L
+        time (float): The total time for the reaction in seconds
     
     returns:
-    bool: Whether reaction is valid, True, or invalid, False
+        bool: True if the values are valid, False otherwise
     '''
 
     if initial <= 0:
@@ -105,13 +105,13 @@ assert_equal(valid_reaction_rate(0.8, 0.3, -2.0), False)
 
 def describe_calculation(calculation: Calculation) -> str:
     '''
-    Creates the description of a saved calculation for calculation history
+    Creates a readable description of a saved calculation for the history page
     
     parameters:
-    calculation (Calculation): All of the attributes of a calculation previously made
+        calculation (Calculation): A previously completed calculation
     
     returns:
-    str: The type of calculation performed, concentration or reaction rate, with the rounded answer and the units associated with the answer
+        str: A string containing the calculation type, rounded result, and units
     '''
     return (calculation.calculation_type + ": " + str(round(calculation.result, 4)) + " " + calculation.units)
 
@@ -120,13 +120,13 @@ def index(state: State) -> Page:
     '''
     Displays the home page of the website
     
-    Gives a brief introduction into the website and provides navigation buttons to access other pages
-    
+    Provides a brief introduction and navigation buttons to the other pages.
+
     parameters:
-    state(State): stores website information
-    
+        state (State): stores website information
+
     returns:
-    the homepage as a page
+        The homepage as a Page
     '''
     
     return Page(state, [
@@ -161,16 +161,17 @@ def index(state: State) -> Page:
 @route
 def concentration_calculator(state: State) -> Page:
     '''
-    Displays the concentration calculator page
-    
-    User enters initial concentration, reaction rate constant, and elapsed time
-    
+    Displays the concentration calculator page.
+
+    Allows the user to enter initial concentration, rate constant, and elapsed time.
+
     parameters:
-    state(State): stores current calculator information
-    
+        state (State): stores current calculator information
+
     returns:
-    A page containing concentration calculator inputs
+        A page containing the concentration calculator inputs
     '''
+    
     return Page(state, [
         Header("Concentration Calculator"),
 
@@ -197,20 +198,21 @@ def concentration_calculator(state: State) -> Page:
 @route
 def calculate_concentration(state: State, initial: float, rate: float, time_value: float) -> Page:
     '''
-    Calculates final concentration of a reactant
-    
-    Uses initial concentration, reaction rate constant, and elapsed time to calculate
-    final concentration and saves the calculation in the calculation history
-    
+    Calculates the final concentration of a reactant.
+
+    Uses the initial concentration, rate constant, and elapsed time. 
+    Saves the calculation in the history.
+
     parameters:
-    state(State): stores website information
-    initial (float): The initial concentration in mol/L
-    rate (float): The rate constant for the reaction
-    time_value (float): The total time for the reaction in sec
-    
+        state (State): stores website information
+        initial (float): The initial concentration in mol/L
+        rate (float): The rate constant for the reaction
+        time_value (float): The total time for the reaction in seconds
+
     returns:
-    a page displaying calculation results 
+        A page displaying the calculation results
     '''
+    
     if initial <= 0:
         return Page(state, [
             "Initial concentration must be greater than zero.",
@@ -277,7 +279,7 @@ def reaction_rate_calculator(state: State) -> Page:
     '''
     Displays the reaction rate calculator page.
 
-    User enters starting concentration, ending concentration, and elapsed time.
+    Allows the user to enter starting concentration, ending concentration, and reaction time.
 
     parameters:
         state (State): stores website information
@@ -285,6 +287,7 @@ def reaction_rate_calculator(state: State) -> Page:
     returns:
         A page containing the reaction rate calculator inputs
     '''
+    
     return Page(state, [
         Header("Reaction Rate Calculator"),
 
@@ -307,18 +310,18 @@ def reaction_rate_calculator(state: State) -> Page:
 @route
 def calculate_reaction_rate(state: State, starting_concentration: float, ending_concentration: float, reaction_time: float) -> Page:
     '''
-    Calculates average reaction rate of a reactant
-    
-    Checks whether entered values are valid, calculates the average reaction rate, and saves calculation in the history
-    
+    Calculates the average reaction rate of a reactant.
+
+    Validates the input values, performs the calculation, and saves it to the history.
+
     parameters:
-        state(State): stores website information
+        state (State): stores website information
         starting_concentration (float): The starting concentration in mol/L
         ending_concentration (float): The ending concentration in mol/L
-        reaction_time (float): Time it takes for the reaction to occur)
-    
+        reaction_time (float): The time it takes for the reaction to occur in seconds
+
     returns:
-    A page displaying the reaction rate or an error
+        A page displaying the reaction rate result or an error message
     '''
 
     if not valid_reaction_rate(
@@ -373,66 +376,76 @@ def calculate_reaction_rate(state: State, starting_concentration: float, ending_
 @route
 def concentration_graph(state: State) -> Page:
     '''
-    Creates a graph showing concentration changes over time
-    
-    Uses initial concentration, rate constant, and elapsed time to generate concentration values
-    
+    Creates a graph showing how concentration changes over time.
+
+    Uses the current initial concentration, rate constant, and elapsed time 
+    stored in the state to generate the data points. Falls back to sensible 
+    default values if the user has not yet performed a calculation.
+
     parameters:
-    state(State): Stores calculator information
-    
+        state (State): stores calculator information
+
     returns:
-    a page displaying the concentration graph
+        A page displaying the concentration graph
     '''
+    # Use better defaults if the user hasn't calculated anything yet
+    initial = state.initial_concentration if state.initial_concentration > 0 else 1.0
+    rate = state.rate_constant if state.rate_constant >= 0 else 0.2
+    total_time = state.elapsed_time if state.elapsed_time > 0 else 10.0
+
     times = []
     concentrations = []
 
-    for step in range(11):
-
-        point_time = state.elapsed_time * step / 10
-
-        point_concentration = concentration_formula(
-            state.initial_concentration,
-            state.rate_constant,
-            point_time
-        )
-
+    # Generate more points for a smoother curve
+    steps = 21
+    for step in range(steps):
+        point_time = total_time * step / (steps - 1)
+        point_concentration = concentration_formula(initial, rate, point_time)
         times.append(point_time)
         concentrations.append(point_concentration)
 
-    plt.figure()
-
-    plt.plot(times, concentrations, marker="o")
-
+    plt.figure(figsize=(8, 5))
+    plt.plot(times, concentrations, marker="o", markersize=4, linewidth=2, color="#1f77b4")
     plt.xlabel("Time (seconds)")
     plt.ylabel("Concentration (mol/L)")
+    plt.title(f"Concentration Over Time\n[A]₀ = {initial} mol/L,  k = {rate},  t = {total_time} s")
+    plt.grid(True, linestyle="--", alpha=0.7)
+    plt.tight_layout()
 
-    plt.title("Concentration Over Time")
-
-    plt.grid(True)
+    # Helpful message depending on whether real data was used
+    if state.elapsed_time <= 0 or state.initial_concentration <= 0:
+        info_message = ("Showing default example values. "
+                        "Go to the Concentration Calculator to graph your own data.")
+    else:
+        info_message = (f"Graphing: Initial = {initial} mol/L, "
+                        f"Rate Constant = {rate}, Time = {total_time} s")
 
     return Page(state, [
         Header("Concentration Graph"),
 
-        "This graph shows how concentration changes over time.",
+        info_message,
 
         MatPlotLibPlot(),
 
-        Button("Calculator", "concentration_calculator"),
+        "This graph shows the exponential decay of concentration "
+        "for a first-order reaction: [A]ₜ = [A]₀ · e^(-kt)",
 
+        Button("Calculate New Values", "concentration_calculator"),
         Button("Home", "index")
     ])
 
 @route
 def learning_center(state: State) -> Page:
     '''
-    displays education information about concentration and reaction rates
-    
+    Displays educational information about concentration and reaction rates.
+
     parameters:
-    state(State): stores the website information
-    
+        state (State): stores the website information
+
     returns:
-    a page containing chemistry information
+        A page containing chemistry explanations and formulas
     '''
+    
     return Page(state, [
         Header("Learning Center"),
 
@@ -474,14 +487,14 @@ def learning_center(state: State) -> Page:
 
 @route
 def calculation_history(state: State) -> Page:
-    '''
-    Displays previously completed calculations
-    
+   '''
+    Displays previously completed calculations.
+
     parameters:
-    state(State): stores website information and calculation history
-    
+        state (State): stores website information and calculation history
+
     returns:
-    a page displaying previous calculations
+        A page showing the list of previous calculations
     '''
 
     history_items = []
@@ -526,14 +539,15 @@ def calculation_history(state: State) -> Page:
 @route
 def reaction_rate_examples(state: State) -> Page:
     '''
-    displays examples of average reaction rate problems
-    
+    Displays example problems for calculating average reaction rate.
+
     parameters:
-    state(State): stores the website information
-    
+        state (State): stores the website information
+
     returns:
-    a page containing reaction rate examples
+        A page containing worked reaction rate examples
     '''
+    
     return Page(state, [
         Header("Reaction Rate Examples"),
 
