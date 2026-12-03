@@ -1,0 +1,2673 @@
+Rough sketches of each page
+Page 1: Home page
+Route 1
+freecalculators.ai
+Purpose: Introduce the website and let users navigate to the other pages.
+
+Possible contents:
+- Website title: Concentration Explorer.
+- Short description of what the website does.
+- Button: Start Calculating.
+- Button: Learn About Concentration.
+- Button: View Previous Calculations.
+Programming difficulty: Easy.
+
+This page would mostly use text, buttons, and navigation.
+Page 2: Concentration calculator
+Route 2
+molecularlabtools.com
+Purpose: Allow users to enter the information needed to calculate concentration.
+
+Possible input fields:
+1. Initial concentration (mol/L).
+2. Reaction rate constant.
+3. Time elapsed.
+4. Reaction order (dropdown).
+For a simple first-order reaction, you could use:
+\[
+[A]_t=[A]_0e^{-kt}
+\]
+Where:
+- \([A]_t\) = concentration at a given time.
+- \([A]_0\) = initial concentration.
+- \(k\) = reaction rate constant.
+- \(t\) = elapsed time.
+Button: Calculate Concentration.
+
+Programming difficulty: Easy to moderate.
+
+This page would give you several opportunities to use input fields, variables, calculations, and if statements.
+Page 3: Calculation results
+Route 3
+freecalculators.ai
+Purpose: Display the result of the user's calculation.
+
+Possible contents:
+- Initial concentration.
+- Reaction rate.
+- Time elapsed.
+- Final calculated concentration.
+- Button to view the graph.
+- Button to save calculation.
+You could also use an if statement to display different messages:
+- If concentration remains relatively high: "Most of the original substance remains."
+- If concentration is low: "A large portion of the substance has reacted."
+Programming difficulty: Easy to moderate.
+
+This page would also give you an opportunity to modify information stored in your State dataclass.
+Page 4: Concentration graph
+Route 4
+wisc.pb.unizin.org
+Purpose: Visually demonstrate how concentration changes over time.
+
+Possible contents:
+- Concentration versus time graph.
+- Initial concentration.
+- Final concentration.
+- Explanation of the graph's downward curve.
+You could use Matplotlib to generate the graph if it is compatible with your Drafter setup. Otherwise, you could display a simple table of concentration values at different time intervals.
+
+Programming difficulty: Moderate to hard.
+
+This is probably the most challenging page because you need to generate multiple concentration values and display them meaningfully.
+Page 5: Learning center
+This page would have two routes.
+Route 5
+studocu.com
+Purpose: Explain the chemistry behind the calculator.
+
+Possible topics:
+- What is concentration?
+- What is reaction rate?
+- What does a reaction rate constant mean?
+- How does time affect concentration?
+Route 6
+ekemi.dk
+Purpose: Give students a short quiz to test their understanding.
+
+Example questions:
+- What happens to concentration as a first-order reaction progresses?
+- What does the reaction rate constant represent?
+- What happens when elapsed time increases?
+You could use:
+- Multiple-choice questions.
+- A submit button.
+- If statements to check answers.
+- A score displayed at the end.
+Programming difficulty: Easy to moderate.
+Page 6: Calculation history
+Route 7
+8gwifi.org
+Purpose: Allow users to review calculations they have previously completed.
+
+Possible contents:
+- List of previous calculations.
+- Initial concentration for each calculation.
+- Reaction rate for each calculation.
+- Final concentration.
+- Button to clear history.
+Programming difficulty: Moderate.
+
+This page is particularly useful for satisfying your dataclass and loop requirements.
+How to satisfy the programming requirements
+I would build your State dataclass around the website's calculations and saved information.
+
+For example:
+@dataclass
+class Calculation:
+    initial_concentration: float
+    rate_constant: float
+    time: float
+    final_concentration: float
+
+@dataclass
+class State:
+    initial_concentration: float
+    rate_constant: float
+    elapsed_time: float
+    calculations: list[Calculation]
+    quiz_score: int
+This gives you five State fields and a second dataclass.
+Requirement checklist
+Assignment requirement	How your website satisfies it
+7 routes	Seven separate route functions
+5 pages	Seven distinct pages
+State dataclass with 4+ fields	Five fields
+Second dataclass	Calculation
+Modify 4 State fields	Calculator, results, and quiz routes
+3 input fields	Initial concentration, rate constant, time
+3 meaningful if statements	Input validation, result messages, quiz answers
+1 meaningful loop	Display saved calculations in history
+Legitimate functionality	Calculate and visualize chemical concentrations
+Drafter library	Build all pages and navigation using Drafter
+How the routes connect
+Home
+
+Route 1
+Calculator
+
+Route 2
+Results
+
+Route 3
+Graph
+
+Route 4
+History
+
+Route 7
+Learning Center
+
+Route 5
+Quiz
+
+Route 6
+My recommendation
+I think this is a very manageable project if you build it in stages:
+1. Get the Home and Calculator pages working.
+2. Implement the concentration equation.
+3. Create the Results and Graph pages.
+4. Add the Calculation History using your second dataclass and loop.
+5. Finish with the Learning Center and Quiz.
+One important thing: I would make the calculation history a major feature rather than an afterthought. It gives you a natural reason to use a list of class instances and iterate through that list, satisfying two important assignment requirements.
+
+I can also help turn this into a route-by-route Drafter coding plan tomorrow.
+💻Prepare my Drafter coding plan tomorrowTap to set up
+
+results is the same as the home page change it
+Good point. I would replace the Results page with a Reaction Simulator. This gives the website a more useful feature and makes the pages less repetitive.
+New Page 3: Reaction Simulator
+Route 3
+freesimulators.com
+Purpose: Let students experiment with how changing reaction conditions affects concentration over time.
+
+Possible contents:
+- Display the current concentration.
+- Show the elapsed reaction time.
+- Allow users to change the time interval.
+- Provide a button to advance the simulation.
+- Show whether the concentration is increasing or decreasing.
+For example, students could see how changing the reaction rate constant affects how quickly concentration decreases.
+
+Programming concepts:
+- State modifications.
+- Conditional statements.
+- Mathematical calculations.
+- User input.
+- Updating displayed information.
+Updated website routes
+Route	Page	Purpose
+1	Home	Introduce the website and navigation
+2	Calculator	Enter reaction information
+3	Reaction Simulator	Experiment with reaction conditions
+4	Graph	Visualize concentration over time
+5	Learning Center	Learn chemistry concepts
+6	Quiz	Test chemistry knowledge
+7	Calculation History	Review previous calculations
+This is a better arrangement because each page has a distinct purpose:
+- Calculator: Calculate a concentration.
+- Simulator: Experiment with changing variables.
+- Graph: Visualize the results.
+- Learning Center: Learn the concepts.
+- Quiz: Test understanding.
+- History: Review previous work.
+It also gives you more opportunities to meaningfully modify your State dataclass fields.
+
+give another idea that is less complicated than reaction simulator
+I would replace the Reaction Simulator with a Concentration Comparison Page.
+Page 3: Concentration Comparison
+Route 3
+freecalculators.ai
+Purpose: Allow students to compare their initial concentration with their calculated final concentration.
+
+Possible contents:
+- Initial concentration.
+- Final concentration.
+- Amount of concentration lost.
+- Percentage of concentration remaining.
+- A short explanation of the results.
+Example:
+Measurement	Value
+Initial concentration	1.0 mol/L
+Final concentration	0.4 mol/L
+Concentration lost	0.6 mol/L
+Percentage remaining	40%
+Programming concepts:
+- Basic arithmetic.
+- Variables.
+- If statements.
+- Displaying stored information.
+Difficulty: Easy.
+Updated 7 routes
+1. Home
+2. Calculator
+3. Concentration Comparison
+4. Graph
+5. Learning Center
+6. Quiz
+7. Calculation History
+I prefer this idea over the simulator because it adds functionality without requiring complicated interactive features or additional mathematical models.
+
+looks the same as homepage
+How about making Page 3 a Chemistry Vocabulary Page instead?
+Page 3: Chemistry Glossary
+Route 3
+dribbble.com
+Purpose: Give students a place to look up important chemistry terms related to concentration and chemical reactions.
+
+Possible features:
+- Search bar to search for a chemistry term.
+- List of chemistry vocabulary words.
+- Definitions of each term.
+- Dropdown to filter terms by category.
+Example vocabulary:
+Term	Definition
+Concentration	Amount of substance in a given volume.
+Reaction rate	Speed at which a reaction occurs.
+Reactant	Substance consumed during a reaction.
+Product	Substance produced during a reaction.
+Catalyst	Substance that increases reaction rate.
+Programming difficulty: Easy.
+
+You could use:
+- A list of vocabulary class instances.
+- A loop to display the terms.
+- If statements to filter search results.
+- TextBox and SelectBox inputs.
+Updated website routes
+Route	Page
+1	Home
+2	Calculator
+3	Chemistry Glossary
+4	Graph
+5	Learning Center
+6	Quiz
+7	Calculation History
+One distinction I'd make: the Glossary is a searchable dictionary, while the Learning Center contains longer explanations and examples teaching students how concentration calculations work. That way, they won't feel like duplicate pages.
+
+no make it something related to the calculator in some way
+I would make Page 3 a Calculation Breakdown Page.
+Page 3: Calculation Breakdown
+Route 3
+utilixea.com
+Purpose: Show students exactly how the calculator arrived at their answer by breaking down the mathematical process.
+
+Possible contents:
+- The equation being used.
+- The values substituted into the equation.
+- Each calculation step.
+- The final answer.
+- An explanation of what the answer means.
+Example:
+
+Using the first-order reaction equation:
+\[
+[A]_t=[A]_0e^{-kt}
+\]
+The website would display:
+1. Initial concentration = 1.0 mol/L
+2. Rate constant = 0.2
+3. Time = 5 seconds
+4. Substitute the values into the equation.
+5. Calculate the final concentration.
+Programming difficulty: Easy to moderate.
+
+You would mainly need:
+- Variables.
+- Mathematical operations.
+- Displaying text.
+- Conditional statements.
+Updated 7 routes
+Route	Page	Purpose
+1	Home	Website introduction and navigation
+2	Calculator	Enter values and calculate concentration
+3	Calculation Breakdown	Explain how the answer was calculated
+4	Graph	Visualize concentration over time
+5	Learning Center	Teach concentration concepts
+6	Quiz	Test student understanding
+7	Calculation History	Review previous calculations
+I think this is a much better fit because it directly supports the calculator's purpose: helping students understand not just the answer, but how to get there.
+
+can you create a page that would also be used to calculate reaction rate
+Yes! I would make Page 3 a Reaction Rate Calculator. This adds a separate calculation tool that complements your concentration calculator without making the project significantly more complicated.
+Page 3: Reaction Rate Calculator
+Route 3
+calculation-hub.com
+Purpose: Allow students to calculate how quickly the concentration of a reactant changes over a period of time.
+
+Possible input fields:
+1. Initial concentration (mol/L).
+2. Final concentration (mol/L).
+3. Initial time (seconds).
+4. Final time (seconds).
+Equation used:
+\[
+\text{Average rate}=-\frac{[A]_2-[A]_1}{t_2-t_1}
+\]
+Example:
+Measurement	Value
+Initial concentration	1.0 mol/L
+Final concentration	0.4 mol/L
+Initial time	0 seconds
+Final time	5 seconds
+Average disappearance rate	0.12 mol/L/s
+Possible results displayed:
+- Average reaction rate.
+- Change in concentration.
+- Total elapsed time.
+- Explanation of what the calculated rate means.
+Updated website routes
+Route	Page	Purpose
+1	Home	Introduce the website
+2	Concentration Calculator	Calculate concentration over time
+3	Reaction Rate Calculator	Calculate average reaction rate
+4	Graph	Visualize concentration changes
+5	Learning Center	Explain chemistry concepts
+6	Quiz	Test student understanding
+7	Calculation History	Review previous calculations
+Why I like this addition
+It gives your website two genuinely different calculators:
+- Concentration Calculator: How much of a substance remains after a certain amount of time?
+- Reaction Rate Calculator: How quickly is the substance being consumed?
+Both calculators can use relatively basic Python concepts: input fields, variables, arithmetic, if statements, and functions.
+
+It also gives you another opportunity to modify your State dataclass and save different types of calculations.
+
+give me another examole of reaction rate calculator page
+Here is another approach for your Reaction Rate Calculator that is a little simpler and more focused on student usability.
+Page 3: Reaction Rate Calculator – Version 2
+calculation-hub.com
+Purpose: Calculate the average reaction rate using the change in concentration over a specified time period.
+Page layout
+1. Enter your information
+- Starting concentration (mol/L)
+- Ending concentration (mol/L)
+- Total time elapsed (seconds)
+2. Calculate button
+
+The user clicks a button to calculate the reaction rate.
+
+3. Display results
+
+The website displays:
+- Average reaction rate.
+- Change in concentration.
+- A brief explanation of the result.
+Example calculation
+Starting concentration: 0.80 mol/L
+
+Ending concentration: 0.30 mol/L
+
+Time elapsed: 10 seconds
+\[
+\text{Rate}=\frac{0.80-0.30}{10}
+\]
+CALCULATED AVERAGE RATE
+0.05
+mol/L/s
+
+The reactant concentration decreased by an average of 0.05 mol/L every second.
+Why this version might be better
+Compared with the previous design:
+- Only three input fields.
+- Simpler mathematical equation.
+- Less complicated Python code.
+- Easy to incorporate into your State dataclass.
+- Gives students a separate tool from the concentration calculator.
+I would use this version for your project because it provides a useful function without adding unnecessary complexity.
+
+using the updated web routes can you give me the dataclasses i need to use as well some if statements and a potential loop i could use
+Based on your updated 7-route website, I would use two dataclasses: State and Calculation. These should give you a straightforward way to satisfy the assignment requirements without making the program unnecessarily complicated.
+
+I'll also show you some meaningful if statements and a loop that fit naturally into your website.
+1. Dataclasses
+I would structure your dataclasses like this:
+Dataclass 1: Calculation
+This stores information about an individual calculation that a student completes.
+@dataclass
+class Calculation:
+    calculation_type: str
+    initial_concentration: float
+    final_concentration: float
+    reaction_rate: float
+    time: float
+For example, a student could complete a concentration calculation and the website would save the information in a Calculation instance.
+Dataclass 2: State
+This stores the information needed throughout the website.
+@dataclass
+class State:
+    initial_concentration: float
+    rate_constant: float
+    elapsed_time: float
+    final_concentration: float
+    calculations: list[Calculation]
+    quiz_score: int
+6 State fields
+Here is what each field does:
+Field	Purpose
+initial_concentration	Stores the starting concentration.
+rate_constant	Stores the reaction rate constant.
+elapsed_time	Stores the time entered by the user.
+final_concentration	Stores the calculated concentration.
+calculations	Stores previous calculations in a list.
+quiz_score	Stores the student's quiz score.
+You have six fields, which exceeds the four-field requirement.
+2. How to modify your State fields
+Your assignment requires at least four State fields to be meaningfully modified in your routes.
+
+Here is how I would distribute those modifications:
+Route	State field modified	What happens
+2. Concentration Calculator	initial_concentration	Stores user's starting concentration.
+2. Concentration Calculator	rate_constant	Stores user's reaction rate constant.
+2. Concentration Calculator	elapsed_time	Stores the time entered.
+2. Concentration Calculator	final_concentration	Stores the calculated result.
+2. Concentration Calculator	calculations	Adds the completed calculation.
+6. Quiz	quiz_score	Updates the student's score.
+This gives you more than the required four modified fields.
+3. Potential if statements
+You need at least three meaningful if statements. Here are four that would fit naturally into your website.
+If statement 1: Validate concentration inputs
+Used on Route 2 (Concentration Calculator).
+if initial_concentration <= 0:
+    # Display an error message
+This prevents students from entering an invalid starting concentration.
+If statement 2: Validate reaction rate
+Used on Route 3 (Reaction Rate Calculator).
+if initial_concentration < final_concentration:
+    # Display an error message
+For a reactant being consumed, its concentration should not increase between the two measurements.
+
+You should also check that elapsed time is positive.
+If statement 3: Display concentration results
+Used on Route 2 or Route 4.
+if final_concentration < 0.1:
+    # Display that very little reactant remains
+else:
+    # Display that more reactant remains
+This gives students an interpretation of their calculation.
+If statement 4: Check quiz answers
+Used on Route 6 (Quiz).
+if answer == "B":
+    state.quiz_score += 1
+else:
+    # Display incorrect answer
+This updates the student's quiz score depending on their answer.
+4. Potential loop
+I would use your loop on Route 7 (Calculation History).
+
+This is probably the most natural way to satisfy your assignment's loop requirement.
+
+Your calculations field contains a list of Calculation instances.
+
+You can iterate through that list:
+for calculation in state.calculations:
+    # Display calculation information
+For example, you could display:
+Previous Calculations
+Calculation 1
+
+Type: Concentration
+
+Initial: 1.0 mol/L
+
+Final: 0.4 mol/L
+Calculation 2
+
+Type: Reaction Rate
+
+Initial: 0.8 mol/L
+
+Final: 0.3 mol/L
+Calculation 3
+
+Type: Concentration
+
+Initial: 2.0 mol/L
+
+Final: 1.2 mol/L
+The loop would display every calculation stored in the list, rather than requiring you to manually display each one.
+5. How everything fits together
+Here is how I would distribute your programming requirements across the website.
+Route	Main programming concepts
+1. Home	Buttons and navigation
+2. Concentration Calculator	Inputs, calculations, if statements, State modifications
+3. Reaction Rate Calculator	Inputs, arithmetic, validation
+4. Graph	Lists, mathematical calculations, graph generation
+5. Learning Center	Text and navigation
+6. Quiz	Inputs, if statements, score modifications
+7. Calculation History	Dataclasses, lists, loops
+6. Final recommendation
+Meets the core structural requirements
+I think this is a good starting structure for your project because it uses concepts you have likely already encountered in your introductory Python course:
+- Dataclasses
+- Lists
+- Functions
+- For loops
+- If/else statements
+- Mathematical calculations
+- User inputs
+- State modifications
+One thing I would be careful about: Your instructor requires that the list of class instances be meaningfully modified. Simply displaying state.calculations in the history page is not enough. Make sure your calculator routes actually append new Calculation instances to that list.
+
+I would also recommend keeping graph generation simple and documenting Matplotlib or any other advanced library functionality if you use it.
+
+give me the names of the route functions
+Here are the seven route function names I would use for your Drafter website:
+Route	Page	Function name
+1	Home	home
+2	Concentration Calculator	concentration_calculator
+3	Reaction Rate Calculator	reaction_rate_calculator
+4	Graph	concentration_graph
+5	Learning Center	learning_center
+6	Quiz	quiz
+7	Calculation History	calculation_history
+Example Drafter structure:
+@route
+def home(state: State) -> Page:
+    ...
+
+@route
+def concentration_calculator(state: State) -> Page:
+    ...
+
+@route
+def reaction_rate_calculator(state: State) -> Page:
+    ...
+
+@route
+def concentration_graph(state: State) -> Page:
+    ...
+
+@route
+def learning_center(state: State) -> Page:
+    ...
+
+@route
+def quiz(state: State) -> Page:
+    ...
+
+@route
+def calculation_history(state: State) -> Page:
+    ...
+These names are descriptive, use lowercase with underscores, and make it easy to keep your routes organized.
+
+what would be used to make sliders
+In your Drafter website, you can use Slider to let users select a numerical value by moving a sliding control.
+
+For your concentration calculator, sliders could be useful for:
+- Initial concentration
+- Reaction rate constant
+- Elapsed time
+Example appearance:
+Example calculator inputs
+Initial concentration
+
+1.0 mol/L
+Reaction rate constant
+
+0.20
+Elapsed time
+
+5 seconds
+Calculated concentration
+0.368 mol/L
+Illustrative first-order reaction calculation.
+In Python/Drafter, the input component is generally called Slider, depending on the version of Drafter your course uses.
+
+One recommendation: Sliders are useful for experimenting with values, but I would also consider using TextBox inputs so students can enter exact numbers.
+
+give me the pythoncode that you would use to build this website
+Worked for 37s
+Below is how I would build your Concentration Explorer website using Python and the Drafter library.
+
+I'm keeping the code at an introductory programming level and organizing it around the seven routes we planned. It includes:
+- Two dataclasses (State and Calculation).
+- A concentration calculator.
+- A reaction rate calculator.
+- A concentration graph page.
+- A learning center.
+- A chemistry quiz.
+- A calculation history page.
+- Multiple input fields, conditional statements, and a loop.
+I'm also keeping the two calculators separate so each has its own purpose.
+Complete Python starter code
+This version uses the current Drafter component syntax. It uses index for the homepage because Drafter treats that route as the website's starting page. The sliders and text boxes send their values to the route functions when the user clicks a button. Drafter Documentation+2
+
+
+from drafter import *
+from dataclasses import dataclass
+import math
+import matplotlib.pyplot as plt
+
+
+# ---------------------------------
+# 1. DATACLASSES
+# ---------------------------------
+
+@dataclass
+class Calculation:
+    calculation_type: str
+    initial_concentration: float
+    final_concentration: float
+    time: float
+    result: float
+    units: str
+
+
+@dataclass
+class State:
+    initial_concentration: float
+    rate_constant: float
+    elapsed_time: float
+    final_concentration: float
+    average_reaction_rate: float
+    calculations: list[Calculation]
+    quiz_score: int
+
+
+# ---------------------------------
+# 2. HOME PAGE (ROUTE 1)
+# ---------------------------------
+
+@route
+def index(state: State) -> Page:
+    return Page(state, [
+        Header("Concentration Explorer"),
+        "Welcome to Concentration Explorer!",
+        "A website designed to help students understand chemical reactions and concentration changes.",
+        Header("Explore the Website", 2),
+        Button("Concentration Calculator",
+               "concentration_calculator"),
+        Button("Reaction Rate Calculator",
+               "reaction_rate_calculator"),
+        Button("Concentration Graph",
+               "concentration_graph"),
+        Button("Learning Center",
+               "learning_center"),
+        Button("Chemistry Quiz", "quiz"),
+        Button("Calculation History",
+               "calculation_history")
+    ])
+
+
+# ---------------------------------
+# 3. CONCENTRATION CALCULATOR (ROUTE 2)
+# ---------------------------------
+
+@route
+def concentration_calculator(state: State) -> Page:
+    return Page(state, [
+        Header("Concentration Calculator"),
+        "Calculate how much of a reactant remains after a certain amount of time.",
+        
+        "Initial Concentration (mol/L):",
+        Slider("initial_concentration", 0.1, 5.0,
+               state.initial_concentration, step=0.1),
+
+        "Reaction Rate Constant:",
+        Slider("rate_constant", 0.01, 1.0,
+               state.rate_constant, step=0.01),
+
+        "Elapsed Time (seconds):",
+        Slider("elapsed_time", 1, 30,
+               state.elapsed_time, step=1),
+
+        Button("Calculate", "calculate_concentration"),
+        Button("Home", "index")
+    ])
+
+
+# ---------------------------------
+# 4. CALCULATE CONCENTRATION
+# ---------------------------------
+
+@route
+def calculate_concentration(state: State,
+                            initial_concentration: float,
+                            rate_constant: float,
+                            elapsed_time: float) -> Page:
+
+    if initial_concentration <= 0:
+        return Page(state, [
+            "Please enter a positive initial concentration.",
+            Button("Try Again", "concentration_calculator")
+        ])
+
+    state.initial_concentration = initial_concentration
+    state.rate_constant = rate_constant
+    state.elapsed_time = elapsed_time
+
+    # First-order reaction equation
+    state.final_concentration = (
+        initial_concentration *
+        math.exp(-rate_constant * elapsed_time)
+    )
+
+    state.calculations.append(
+        Calculation(
+            "Concentration",
+            initial_concentration,
+            state.final_concentration,
+            elapsed_time,
+            state.final_concentration,
+            "mol/L"
+        )
+    )
+
+    return Page(state, [
+        Header("Concentration Results"),
+        "Initial concentration: " +
+        str(round(state.initial_concentration, 3)) + " mol/L",
+
+        "Final concentration: " +
+        str(round(state.final_concentration, 3)) + " mol/L",
+
+        "Elapsed time: " +
+        str(state.elapsed_time) + " seconds",
+
+        Button("View Graph", "concentration_graph"),
+        Button("View Calculation History",
+               "calculation_history"),
+        Button("Calculate Again", "concentration_calculator"),
+        Button("Home", "index")
+    ])
+
+
+# ---------------------------------
+# 5. REACTION RATE CALCULATOR (ROUTE 3)
+# ---------------------------------
+
+@route
+def reaction_rate_calculator(state: State) -> Page:
+    return Page(state, [
+        Header("Reaction Rate Calculator"),
+        "Calculate the average rate at which a reactant is consumed.",
+
+        "Starting Concentration (mol/L):",
+        TextBox("starting_concentration", 0.8, "number"),
+
+        "Ending Concentration (mol/L):",
+        TextBox("ending_concentration", 0.3, "number"),
+
+        "Time Elapsed (seconds):",
+        TextBox("time_elapsed", 10, "number"),
+
+        Button("Calculate Reaction Rate",
+               "calculate_reaction_rate"),
+
+        Button("Home", "index")
+    ])
+
+
+# ---------------------------------
+# 6. CALCULATE REACTION RATE
+# ---------------------------------
+
+@route
+def calculate_reaction_rate(state: State,
+                             starting_concentration: float,
+                             ending_concentration: float,
+                             time_elapsed: float) -> Page:
+
+    if starting_concentration <= 0 or ending_concentration < 0:
+        return Page(state, [
+            "Concentrations must be valid positive values.",
+            Button("Try Again", "reaction_rate_calculator")
+        ])
+
+    elif time_elapsed <= 0:
+        return Page(state, [
+            "Time must be greater than zero.",
+            Button("Try Again", "reaction_rate_calculator")
+        ])
+
+    elif starting_concentration < ending_concentration:
+        return Page(state, [
+            "The ending concentration cannot be greater than the starting concentration for this reactant calculation.",
+            Button("Try Again", "reaction_rate_calculator")
+        ])
+
+    state.initial_concentration = starting_concentration
+    state.final_concentration = ending_concentration
+    state.elapsed_time = time_elapsed
+
+    state.average_reaction_rate = (
+        starting_concentration - ending_concentration
+    ) / time_elapsed
+
+    state.calculations.append(
+        Calculation(
+            "Reaction Rate",
+            starting_concentration,
+            ending_concentration,
+            time_elapsed,
+            state.average_reaction_rate,
+            "mol/L/s"
+        )
+    )
+
+    return Page(state, [
+        Header("Reaction Rate Results"),
+
+        "Starting concentration: " +
+        str(starting_concentration) + " mol/L",
+
+        "Ending concentration: " +
+        str(ending_concentration) + " mol/L",
+
+        "Time elapsed: " + str(time_elapsed) + " seconds",
+
+        "Average reaction rate: " +
+        str(round(state.average_reaction_rate, 4)) + " mol/L/s",
+
+        Button("Calculate Again", "reaction_rate_calculator"),
+        Button("View History", "calculation_history"),
+        Button("Home", "index")
+    ])
+
+
+# ---------------------------------
+# 7. CONCENTRATION GRAPH (ROUTE 4)
+# ---------------------------------
+
+@route
+def concentration_graph(state: State) -> Page:
+
+    times = []
+    concentrations = []
+
+    # Generate 11 points for the graph
+    for step in range(11):
+        point_time = state.elapsed_time * step / 10
+
+        point_concentration = (
+            state.initial_concentration *
+            math.exp(-state.rate_constant * point_time)
+        )
+
+        times.append(point_time)
+        concentrations.append(point_concentration)
+
+    # Matplotlib creates the graph.
+    # This is an additional library feature.
+    # It creates a line graph from the two lists.
+    plt.figure()
+    plt.plot(times, concentrations, marker="o")
+    plt.xlabel("Time (seconds)")
+    plt.ylabel("Concentration (mol/L)")
+    plt.title("Concentration Over Time")
+    plt.grid(True)
+
+    return Page(state, [
+        Header("Concentration Graph"),
+        "This graph shows how concentration decreases over time.",
+        MatPlotLibPlot(),
+
+        Button("Calculator", "concentration_calculator"),
+        Button("Home", "index")
+    ])
+
+
+# ---------------------------------
+# 8. LEARNING CENTER (ROUTE 5)
+# ---------------------------------
+
+@route
+def learning_center(state: State) -> Page:
+    return Page(state, [
+        Header("Learning Center"),
+
+        Header("What is Concentration?", 2),
+        "Concentration measures how much of a substance is present in a given volume.",
+
+        Header("What is Reaction Rate?", 2),
+        "Reaction rate measures how quickly reactants are consumed or products are formed.",
+
+        Header("What is a Rate Constant?", 2),
+        "The rate constant describes the speed of a reaction under specified conditions.",
+
+        Header("First-Order Reaction Equation", 2),
+        "[A]t = [A]0 * e^(-kt)",
+
+        "This equation can be used to calculate concentration over time for a first-order reaction.",
+
+        Button("Take the Quiz", "quiz"),
+        Button("Home", "index")
+    ])
+
+
+# ---------------------------------
+# 9. QUIZ (ROUTE 6)
+# ---------------------------------
+
+@route
+def quiz(state: State) -> Page:
+    return Page(state, [
+        Header("Chemistry Quiz"),
+
+        "Question 1:",
+        "What happens to reactant concentration as a first-order reaction progresses?",
+
+        SelectBox("answer", [
+            "Choose an answer",
+            "It decreases",
+            "It increases",
+            "It stays constant"
+        ]),
+
+        Button("Submit Answer", "check_quiz"),
+
+        "Current quiz score: " + str(state.quiz_score),
+
+        Button("Home", "index")
+    ])
+
+
+# ---------------------------------
+# 10. CHECK QUIZ ANSWER
+# ---------------------------------
+
+@route
+def check_quiz(state: State, answer: str) -> Page:
+
+    if answer == "It decreases":
+        state.quiz_score = 1
+        message = "Correct! Concentration decreases as reactants are consumed."
+
+    else:
+        state.quiz_score = 0
+        message = "Incorrect. Review the Learning Center and try again."
+
+    return Page(state, [
+        Header("Quiz Results"),
+        message,
+        "Your score: " + str(state.quiz_score) + "/1",
+
+        Button("Try Again", "quiz"),
+        Button("Learning Center", "learning_center"),
+        Button("Home", "index")
+    ])
+
+
+# ---------------------------------
+# 11. CALCULATION HISTORY (ROUTE 7)
+# ---------------------------------
+
+@route
+def calculation_history(state: State) -> Page:
+
+    history_rows = []
+
+    # Loop through every saved Calculation instance.
+    for calculation in state.calculations:
+        history_rows.append([
+            calculation.calculation_type,
+            calculation.initial_concentration,
+            calculation.final_concentration,
+            calculation.time,
+            calculation.result,
+            calculation.units
+        ])
+
+    if len(state.calculations) == 0:
+        return Page(state, [
+            Header("Calculation History"),
+            "You have not completed any calculations yet.",
+            Button("Concentration Calculator",
+                   "concentration_calculator"),
+            Button("Reaction Rate Calculator",
+                   "reaction_rate_calculator"),
+            Button("Home", "index")
+        ])
+
+    return Page(state, [
+        Header("Calculation History"),
+        "Here are your previously completed calculations:",
+
+        Table(history_rows, [
+            "Type",
+            "Initial",
+            "Final",
+            "Time",
+            "Result",
+            "Units"
+        ]),
+
+        Button("Concentration Calculator",
+               "concentration_calculator"),
+        Button("Reaction Rate Calculator",
+               "reaction_rate_calculator"),
+        Button("Home", "index")
+    ])
+
+
+# ---------------------------------
+# START WEBSITE
+# ---------------------------------
+
+start_server(State(
+    1.0,
+    0.2,
+    5.0,
+    0.3679,
+    0.0,
+    [],
+    0
+))
+
+2. How this code satisfies your assignment
+Meets the main structural requirements
+Requirement	Where it is satisfied
+At least 7 routes	7 main pages plus 3 calculation/quiz handlers
+At least 5 pages	7 distinct pages
+4+ State fields	7 fields
+Second dataclass	Calculation
+Modify 4 State fields	Calculator and quiz routes
+3+ input fields	Three sliders, three text boxes, one dropdown
+3+ if statements	Input validation and quiz
+Meaningful loop	Calculation history
+Drafter library	Used throughout
+3. Important things to understand
+The concentration calculator uses the first-order reaction equation:
+\[
+[A]_t=[A]_0e^{-kt}
+\]
+The reaction rate calculator calculates average reactant disappearance rate:
+\[
+\text{Rate}=\frac{[A]_0-[A]_t}{\Delta t}
+\]
+These are two different calculations, which is why I gave them separate routes.
+
+The loop is in calculation_history. It iterates over state.calculations, which is a list of Calculation class instances. This directly addresses your assignment's loop requirement.
+
+The graph uses Matplotlib, which is an additional library. I've included comments explaining its use, but check whether your course environment supports MatPlotLibPlot and whether your instructor permits it. Drafter Documentation+1
+
+4. What I would build first
+Don't try to get all seven pages working at once. I would work in this order:
+1. Get the dataclasses and Home page working.
+2. Build the Concentration Calculator.
+3. Build the Reaction Rate Calculator.
+4. Build the Calculation History and test the loop.
+5. Add the Graph.
+6. Finish the Learning Center and Quiz.
+My advice: Treat this as a starting template rather than a final submission. Make sure you understand what each route does, especially the calculations and State modifications, so you can explain your code to your instructor.
+
+I can see the problem in your screenshot. The error is:
+
+ValueError: Cannot determine user directory because the path to the main user file is not specified.
+
+This is most likely an issue with how the Python file is being run, rather than a problem with your calculator code.
+How to fix it
+I notice that your editor has two tabs:
+- ch_debt.py
+- <untitled*>
+Your new website code appears to be in the untitled tab.
+
+Try these steps:
+1. Click File → Save As.
+2. Name your file concentration_explorer.py.
+3. Make sure it is saved as a .py file.
+4. Make sure the concentration explorer file is the active tab.
+5. Run the entire file using Run → Run current script (F5).
+If you still get the error
+I want to check one more thing before changing your code.
+
+Are you using Thonny, the Python editor with the Variables panel on the right, or are you running your code through the University of Delaware Bakery website?
+
+That will help me give you the correct fix without unnecessarily changing your program.
+
+Worked for 7s
+I see the issue! The error is:
+
+NameError: name 'Slider' is not defined
+
+This means Drafter does not recognize Slider as a component. I gave you incorrect component syntax in the earlier code.
+
+The easiest fix is to replace the sliders with TextBox inputs. These are supported by Drafter and will still satisfy your assignment's input-field requirement.
+Replace your Concentration Calculator route with this:
+
+@route
+def concentration_calculator(state: State) -> Page:
+    return Page(state, [
+        Header("Concentration Calculator"),
+
+        "Initial Concentration (mol/L):",
+        TextBox("initial_concentration", 1.0, "number"),
+
+        "Reaction Rate Constant:",
+        TextBox("rate_constant", 0.2, "number"),
+
+        "Elapsed Time (seconds):",
+        TextBox("elapsed_time", 5.0, "number"),
+
+        Button("Calculate", "calculate_concentration"),
+        Button("Home", "index")
+    ])
+
+Your existing calculate_concentration route can remain the same because its parameters already accept floats.
+What about sliders?
+The newer Drafter documentation does include a Slider component, but your current environment isn't recognizing it. Drafter Documentation+1
+
+
+For now, I recommend using TextBoxes. They are simpler and let students enter exact values.
+
+Try this replacement first. It should eliminate the Slider is not defined error.
+
+Below are the requirements that your site must fulfill. Plan ahead so that meeting these requirements is easier as you develop your project.
+- At least 7 routes.
+- At least 5 Pages, or 10 FragmentsLinks to an external site., or a combination thereof.
+- The implementation of the State dataclass must have at least 4 fields.
+  - At least one field must be a list of class instances or a dictionary of class instances.
+    - This means that there must be a second dataclass.
+  - At least 4 state fields, including the list or dictionary of class instances, must each be meaningfully modified in at least one route; those 4 state fields cannot be constants.
+- At least 3 input fields (TextBox, CheckBox, SelectBox, TextArea). They don't have to be the same type.
+- At least 3 meaningful if statements.
+- At least 1 loop that iterates over an attribute of the list of class instances or dictionary of class instances in a meaningful way.
+- The site should have a legitimate purpose or functionality.
+- No global variables ( are fine).
+- You must use the Drafter library.
+- Any advanced coding techniques (i.e. that weren't covered in this course) used are thoroughly documented in the code.
+These are the requirements we should use as our checklist while building your Concentration Explorer project. Your current idea can satisfy all of them without needing complicated programming techniques.
+
+Here is how I would organize the project to make sure you meet every requirement.
+1. Website routes and pages
+I recommend keeping these seven main pages:
+Route	Function name	Purpose
+1	index	Home page and navigation
+2	concentration_calculator	Calculate concentration over time
+3	reaction_rate_calculator	Calculate average reaction rate
+4	concentration_graph	Display concentration changes over time
+5	learning_center	Explain chemical reactions and concentration
+6	quiz	Test the user's chemistry knowledge
+7	calculation_history	Display previously completed calculations
+You can also have additional routes for processing calculations and checking quiz answers. Those count toward the seven-route requirement too.
+2. Dataclasses
+I recommend using these two dataclasses.
+
+Calculation dataclass
+@dataclass
+class Calculation:
+    calculation_type: str
+    initial_concentration: float
+    final_concentration: float
+    time: float
+    result: float
+State dataclass
+@dataclass
+class State:
+    initial_concentration: float
+    rate_constant: float
+    elapsed_time: float
+    final_concentration: float
+    average_reaction_rate: float
+    calculations: list[Calculation]
+    quiz_score: int
+7 State fields
+3. How to modify your State fields
+You need at least four fields to be meaningfully modified.
+State field	Route that modifies it
+initial_concentration	Concentration Calculator
+rate_constant	Concentration Calculator
+elapsed_time	Both calculators
+final_concentration	Concentration Calculator
+average_reaction_rate	Reaction Rate Calculator
+calculations	Both calculators
+quiz_score	Quiz
+This gives you seven modifiable fields.
+4. Input fields
+You need at least three inputs. I would use these:
+Page	Input	Drafter component
+Concentration Calculator	Initial concentration	TextBox
+Concentration Calculator	Rate constant	TextBox
+Concentration Calculator	Elapsed time	TextBox
+Reaction Rate Calculator	Starting concentration	TextBox
+Reaction Rate Calculator	Ending concentration	TextBox
+Reaction Rate Calculator	Time elapsed	TextBox
+Quiz	Multiple-choice answer	SelectBox
+I recommend sticking with TextBoxes and SelectBoxes rather than sliders since your current environment wasn't recognizing Slider.
+5. Meaningful if statements
+Here are four examples you can implement:
+
+1. Concentration validation
+if initial_concentration <= 0:
+    # Display error
+2. Reaction rate validation
+if time_elapsed <= 0:
+    # Display error
+3. Check whether concentration decreased
+if final_concentration < initial_concentration:
+    # Display successful calculation message
+4. Check quiz answers
+if answer == "It decreases":
+    state.quiz_score += 1
+6. Loop requirement
+Use a for loop in your Calculation History route.
+for calculation in state.calculations:
+    # Display calculation information
+This is particularly important because it iterates over your list of Calculation class instances, exactly as your assignment requires.
+7. Final assignment checklist
+Project requirements
+0/12 checked
+[ ] At least 7 routes
+[ ] At least 5 Pages
+[ ] State dataclass with at least 4 fields
+[ ] Second dataclass containing calculation information
+[ ] At least 4 meaningfully modified State fields
+[ ] At least 3 input fields
+[ ] At least 3 meaningful if statements
+[ ] At least 1 meaningful loop over the calculations list
+[ ] Legitimate website functionality
+[ ] No unnecessary global variables
+[ ] Uses the Drafter library
+[ ] Documents advanced techniques
+My recommendation: Keep the project relatively simple. You don't need complicated simulations, multiple reaction types, or advanced graph interactions to meet this rubric.
+
+One thing we should do before finalizing your code is verify the exact Drafter components supported by your University of Delaware environment. That will help us avoid errors like the Slider is not defined error you encountered.
+
+does the website fulfill the requirements if I take out the chemicstry quiz part
+Yes! You can remove the Chemistry Quiz without losing the ability to meet the assignment requirements. However, you will need to redistribute a few features.
+Updated website routes
+I would replace the Quiz with a Reaction Rate Examples page.
+Route	Page	Purpose
+1	index	Home
+2	concentration_calculator	Calculate concentration
+3	reaction_rate_calculator	Calculate average reaction rate
+4	concentration_graph	Display concentration over time
+5	learning_center	Explain chemistry concepts
+6	calculation_history	Review previous calculations
+7	reaction_rate_examples	Show worked reaction rate examples
+The new page could show students two or three example problems with different starting concentrations and elapsed times.
+Updated State dataclass
+You can remove quiz_score entirely.
+@dataclass
+class State:
+    initial_concentration: float
+    rate_constant: float
+    elapsed_time: float
+    final_concentration: float
+    average_reaction_rate: float
+    calculations: list[Calculation]
+You now have six fields, including the required list of class instances.
+Does it still meet the requirements?
+Requirement	Without quiz?
+7 routes	Yes
+5 pages	Yes
+4+ State fields	Yes
+Second dataclass	Yes
+Modify 4 State fields	Yes
+3 input fields	Yes
+3 meaningful if statements	Yes
+Meaningful loop	Yes
+Legitimate functionality	Yes
+Drafter library	Yes
+One important thing
+Make sure you still modify these four fields through your calculator routes:
+1. initial_concentration
+2. rate_constant
+3. elapsed_time
+4. calculations
+The calculations list must actually have new Calculation objects added to it.
+
+My recommendation: Remove the quiz. Your website is primarily a chemistry calculation tool, so the Reaction Rate Examples page fits its purpose better and should be relatively easy to program.
+
+I found the problem! Your State dataclass has 6 fields, but your start_server() statement is giving it 7 values.
+
+The error specifically says:
+
+TypeError: State.__init__() takes 7 positional arguments but 8 were given
+
+Python counts self as an argument, which is why the numbers appear one higher.
+1. Your current State dataclass
+From your screenshot, you have:
+@dataclass
+class State:
+    initial_concentration: float
+    rate_constant: float
+    elapsed_time: float
+    final_concentration: float
+    average_reaction_rate: float
+    calculations: list[Calculation]
+That is correct. You have six fields.
+2. Fix your start_server statement
+At the bottom of your code, you probably have:
+start_server(State(
+    1.0,
+    0.2,
+    5.0,
+    0.3679,
+    0.0,
+    [],
+    0
+))
+You need to remove the final 0.
+
+Replace it with:
+start_server(State(
+    1.0,
+    0.2,
+    5.0,
+    0.3679,
+    0.0,
+    []
+))
+This fixes the State argument mismatch.
+3. Two additional warnings I noticed
+Your screenshot also shows:
+- Line 5: assert_equal is already defined. This is a warning, not the cause of the current error.
+- Line 289: Your Table function has an incompatible argument type. We should fix this separately because it may cause another error when you open Calculation History.
+What to do next
+1. Remove the extra 0 from start_server.
+2. Run your program again.
+3. If another error appears, send me the screenshot.
+Your dataclasses are structured correctly. We just need to work through these smaller compatibility issues with your Bakery/Drafter environment.
+
+can you give me the updated code for the reaction rates example page
+Absolutely. Here is the updated Reaction Rate Examples page for your Concentration Explorer website.
+
+This page will show students three worked examples of reaction rate calculations. It uses basic Drafter components and avoids complicated programming techniques.
+Route: reaction_rate_examples
+
+# ---------------------------------
+# REACTION RATE EXAMPLES (ROUTE 7)
+# ---------------------------------
+
+@route
+def reaction_rate_examples(state: State) -> Page:
+    return Page(state, [
+        Header("Reaction Rate Examples"),
+
+        "Learn how to calculate average reaction rate using these examples.",
+
+        Header("Formula", 2),
+        "Average Reaction Rate = (Initial Concentration - Final Concentration) / Time Elapsed",
+
+        Header("Example 1", 2),
+        "Initial Concentration: 0.80 mol/L",
+        "Final Concentration: 0.30 mol/L",
+        "Time Elapsed: 10 seconds",
+        "Calculation: (0.80 - 0.30) / 10",
+        "Answer: 0.05 mol/L/s",
+
+        Header("Example 2", 2),
+        "Initial Concentration: 1.20 mol/L",
+        "Final Concentration: 0.60 mol/L",
+        "Time Elapsed: 5 seconds",
+        "Calculation: (1.20 - 0.60) / 5",
+        "Answer: 0.12 mol/L/s",
+
+        Header("Example 3", 2),
+        "Initial Concentration: 2.00 mol/L",
+        "Final Concentration: 1.50 mol/L",
+        "Time Elapsed: 5 seconds",
+        "Calculation: (2.00 - 1.50) / 5",
+        "Answer: 0.10 mol/L/s",
+
+        Header("Try It Yourself", 2),
+        "Ready to calculate your own reaction rate?",
+
+        Button("Reaction Rate Calculator",
+               "reaction_rate_calculator"),
+
+        Button("Home", "index")
+    ])
+
+Add it to your homepage
+Inside your index route, add this button:
+Button("Reaction Rate Examples",
+       "reaction_rate_examples"),
+I recommend placing it directly underneath your Reaction Rate Calculator button.
+Why this page is useful
+- Gives your website another distinct page.
+- Reinforces how the reaction rate calculator works.
+- Uses basic Drafter components.
+- Requires no additional dataclasses or complicated calculations.
+- Helps satisfy your requirement of at least 7 routes.
+One important detail: Make sure the function name in your homepage button exactly matches reaction_rate_examples.
+
+are their any functions that could possibly use helper functions to make the code simplier to undertsnat and look at, the code looks very complex
+Worked for 16s
+Yes. I actually think adding a few helper functions would make your project significantly easier to read, understand, and debug.
+
+Looking at your Concentration Explorer project, there are four places where I would use helper functions. They would simplify the code without introducing advanced Python concepts.
+1. Concentration Calculator
+Currently, your concentration calculator route handles the input, mathematical equation, and saving the calculation.
+
+I would move the mathematical equation into its own helper function.
+
+New helper function:
+def calculate_concentration(initial: float,
+                             rate: float,
+                             time: float) -> float:
+    return initial * math.exp(-rate * time)
+Then, inside your route, instead of writing the entire equation, you would use:
+state.final_concentration = calculate_concentration(
+    initial_concentration,
+    rate_constant,
+    elapsed_time
+)
+Why this helps: Your route becomes shorter, and you can reuse the same mathematical equation elsewhere.
+2. Reaction Rate Calculator
+I would do the exact same thing with your reaction rate calculator.
+
+New helper function:
+def calculate_reaction_rate(initial: float,
+                            final: float,
+                            time: float) -> float:
+    return (initial - final) / time
+Then your route only needs:
+state.average_reaction_rate = calculate_reaction_rate(
+    starting_concentration,
+    ending_concentration,
+    time_elapsed
+)
+This makes the route much easier to follow.
+3. Input validation
+You currently have several if statements checking whether the user entered valid information.
+
+You could create a helper function to check the reaction rate inputs.
+
+New helper function:
+def valid_reaction_rate(initial: float,
+                        final: float,
+                        time: float) -> bool:
+    if initial <= 0:
+        return False
+    elif final < 0:
+        return False
+    elif final > initial:
+        return False
+    elif time <= 0:
+        return False
+    else:
+        return True
+Then your reaction rate route could use:
+if not valid_reaction_rate(
+    starting_concentration,
+    ending_concentration,
+    time_elapsed
+):
+    return Page(state, [
+        "Please enter valid calculation values.",
+        Button("Try Again", "reaction_rate_calculator")
+    ])
+This keeps your route from becoming cluttered with validation statements.
+4. Calculation History
+You could also create a helper function to format individual calculations for the history page.
+def describe_calculation(calculation: Calculation) -> str:
+    return (
+        calculation.calculation_type +
+        ": " +
+        str(calculation.result) +
+        " " +
+        calculation.units
+    )
+Then your history loop becomes:
+history = []
+
+for calculation in state.calculations:
+    history.append(describe_calculation(calculation))
+This makes your loop easier to understand.
+My recommended helper functions
+Here is how I would organize your entire project:
+Helper function	Purpose	Difficulty
+calculate_concentration	Calculates final concentration	Easy
+calculate_reaction_rate	Calculates average reaction rate	Easy
+valid_reaction_rate	Checks user inputs	Easy
+describe_calculation	Formats saved calculations	Easy
+How your code would be organized
+I would arrange your Python file in this order:
+1. Imports
+2. Dataclasses (Calculation and State)
+3. Helper functions
+4. Home page (index)
+5. Concentration Calculator
+6. Reaction Rate Calculator
+7. Concentration Graph
+8. Learning Center
+9. Calculation History
+10. Reaction Rate Examples
+11. start_server()
+One important recommendation: I would definitely use the first three helper functions. They simplify the most complicated parts of your website without requiring you to learn anything particularly advanced.
+
+You also still satisfy your assignment requirements because helper functions do not replace your routes, and your routes will still modify the State fields and use the required conditional statements.
+
+can you give me the full updated code in that order please
+Worked for 42s
+Absolutely. I've reorganized the entire website in the order you requested and simplified the routes by moving repeated calculations and validation into helper functions.
+
+I've also made a few corrections based on the errors you've encountered:
+- Removed the unsupported Slider usage.
+- Removed the extra 0 from your start_server() statement.
+- Simplified the calculation history so it doesn't create the Table type warning you encountered.
+- Removed the Chemistry Quiz.
+- Kept the Reaction Rate Examples page.
+- Separated helper functions from route functions so they are easier to identify.
+One important change: I've named the mathematical helpers concentration_formula and reaction_rate_formula so they don't have the same names as your route functions.
+Complete updated Concentration Explorer code
+
+# ==========================================
+# 1. IMPORTS
+# ==========================================
+
+from drafter import *
+from dataclasses import dataclass
+import math
+import matplotlib.pyplot as plt
+
+
+# ==========================================
+# 2. DATACLASSES
+# ==========================================
+
+@dataclass
+class Calculation:
+    calculation_type: str
+    initial_concentration: float
+    final_concentration: float
+    time: float
+    result: float
+    units: str
+
+
+@dataclass
+class State:
+    initial_concentration: float
+    rate_constant: float
+    elapsed_time: float
+    final_concentration: float
+    average_reaction_rate: float
+    calculations: list[Calculation]
+
+
+# ==========================================
+# 3. HELPER FUNCTIONS
+# ==========================================
+
+# Calculates final concentration using the
+# first-order reaction equation.
+
+def concentration_formula(initial: float,
+                          rate: float,
+                          time: float) -> float:
+    return initial * math.exp(-rate * time)
+
+
+# Calculates average reaction rate.
+
+def reaction_rate_formula(initial: float,
+                          final: float,
+                          time: float) -> float:
+    return (initial - final) / time
+
+
+# Checks whether reaction rate inputs are valid.
+
+def valid_reaction_rate(initial: float,
+                        final: float,
+                        time: float) -> bool:
+
+    if initial <= 0:
+        return False
+    elif final < 0:
+        return False
+    elif final > initial:
+        return False
+    elif time <= 0:
+        return False
+    else:
+        return True
+
+
+# Creates a description of a saved calculation.
+
+def describe_calculation(calculation: Calculation) -> str:
+    return (
+        calculation.calculation_type
+        + ": "
+        + str(round(calculation.result, 4))
+        + " "
+        + calculation.units
+    )
+
+
+# ==========================================
+# 4. HOME PAGE (ROUTE 1)
+# ==========================================
+
+@route
+def index(state: State) -> Page:
+    return Page(state, [
+        Header("Concentration Explorer"),
+
+        "Welcome to Concentration Explorer!",
+
+        "A website designed to help students "
+        "understand chemical reactions and concentration.",
+
+        Header("Explore the Website", 2),
+
+        Button("Concentration Calculator",
+               "concentration_calculator"),
+
+        Button("Reaction Rate Calculator",
+               "reaction_rate_calculator"),
+
+        Button("Concentration Graph",
+               "concentration_graph"),
+
+        Button("Learning Center",
+               "learning_center"),
+
+        Button("Calculation History",
+               "calculation_history"),
+
+        Button("Reaction Rate Examples",
+               "reaction_rate_examples")
+    ])
+
+
+# ==========================================
+# 5. CONCENTRATION CALCULATOR (ROUTE 2)
+# ==========================================
+
+@route
+def concentration_calculator(state: State) -> Page:
+    return Page(state, [
+        Header("Concentration Calculator"),
+
+        "Calculate how much of a reactant remains "
+        "after a certain amount of time.",
+
+        "Initial Concentration (mol/L):",
+
+        TextBox("initial", state.initial_concentration, "number"),
+
+        "Reaction Rate Constant:",
+
+        TextBox("rate", state.rate_constant, "number"),
+
+        "Elapsed Time (seconds):",
+
+        TextBox("time_value", state.elapsed_time, "number"),
+
+        Button("Calculate", "calculate_concentration"),
+
+        Button("Home", "index")
+    ])
+
+
+# ==========================================
+# 6. CALCULATE CONCENTRATION
+# ==========================================
+
+@route
+def calculate_concentration(state: State,
+                             initial: float,
+                             rate: float,
+                             time_value: float) -> Page:
+
+    if initial <= 0:
+        return Page(state, [
+            "Initial concentration must be greater than zero.",
+            Button("Try Again", "concentration_calculator")
+        ])
+
+    elif rate < 0:
+        return Page(state, [
+            "Reaction rate constant cannot be negative.",
+            Button("Try Again", "concentration_calculator")
+        ])
+
+    elif time_value < 0:
+        return Page(state, [
+            "Time cannot be negative.",
+            Button("Try Again", "concentration_calculator")
+        ])
+
+    # Update State fields.
+
+    state.initial_concentration = initial
+    state.rate_constant = rate
+    state.elapsed_time = time_value
+
+    # Use the helper function to calculate concentration.
+
+    state.final_concentration = concentration_formula(
+        initial, rate, time_value
+    )
+
+    # Save the calculation.
+
+    state.calculations.append(
+        Calculation(
+            "Concentration",
+            initial,
+            state.final_concentration,
+            time_value,
+            state.final_concentration,
+            "mol/L"
+        )
+    )
+
+    return Page(state, [
+        Header("Concentration Results"),
+
+        "Initial Concentration: "
+        + str(initial) + " mol/L",
+
+        "Final Concentration: "
+        + str(round(state.final_concentration, 4))
+        + " mol/L",
+
+        "Elapsed Time: "
+        + str(time_value) + " seconds",
+
+        Button("View Graph", "concentration_graph"),
+
+        Button("View History", "calculation_history"),
+
+        Button("Calculate Again", "concentration_calculator"),
+
+        Button("Home", "index")
+    ])
+
+
+# ==========================================
+# 7. REACTION RATE CALCULATOR (ROUTE 3)
+# ==========================================
+
+@route
+def reaction_rate_calculator(state: State) -> Page:
+    return Page(state, [
+        Header("Reaction Rate Calculator"),
+
+        "Calculate how quickly a reactant is consumed.",
+
+        "Starting Concentration (mol/L):",
+
+        TextBox("starting", 0.8, "number"),
+
+        "Ending Concentration (mol/L):",
+
+        TextBox("ending", 0.3, "number"),
+
+        "Time Elapsed (seconds):",
+
+        TextBox("reaction_time", 10.0, "number"),
+
+        Button("Calculate Reaction Rate",
+               "calculate_reaction_rate"),
+
+        Button("Home", "index")
+    ])
+
+
+# ==========================================
+# 8. CALCULATE REACTION RATE
+# ==========================================
+
+@route
+def calculate_reaction_rate(state: State,
+                             starting: float,
+                             ending: float,
+                             reaction_time: float) -> Page:
+
+    # Use the helper function to validate inputs.
+
+    if not valid_reaction_rate(
+        starting, ending, reaction_time
+    ):
+        return Page(state, [
+            "Please enter valid reaction rate values.",
+
+            Button("Try Again", "reaction_rate_calculator")
+        ])
+
+    # Use the helper function to calculate reaction rate.
+
+    state.average_reaction_rate = reaction_rate_formula(
+        starting, ending, reaction_time
+    )
+
+    # Save the calculation.
+
+    state.calculations.append(
+        Calculation(
+            "Reaction Rate",
+            starting,
+            ending,
+            reaction_time,
+            state.average_reaction_rate,
+            "mol/L/s"
+        )
+    )
+
+    return Page(state, [
+        Header("Reaction Rate Results"),
+
+        "Starting Concentration: "
+        + str(starting) + " mol/L",
+
+        "Ending Concentration: "
+        + str(ending) + " mol/L",
+
+        "Time Elapsed: "
+        + str(reaction_time) + " seconds",
+
+        "Average Reaction Rate: "
+        + str(round(state.average_reaction_rate, 4))
+        + " mol/L/s",
+
+        Button("Calculate Again", "reaction_rate_calculator"),
+
+        Button("View History", "calculation_history"),
+
+        Button("Home", "index")
+    ])
+
+
+# ==========================================
+# 9. CONCENTRATION GRAPH (ROUTE 4)
+# ==========================================
+
+@route
+def concentration_graph(state: State) -> Page:
+
+    times = []
+    concentrations = []
+
+    # Generate 11 concentration values.
+
+    for step in range(11):
+
+        point_time = state.elapsed_time * step / 10
+
+        point_concentration = concentration_formula(
+            state.initial_concentration,
+            state.rate_constant,
+            point_time
+        )
+
+        times.append(point_time)
+        concentrations.append(point_concentration)
+
+    # Matplotlib creates the graph.
+    # This is an additional library, so its use
+    # should be documented for the assignment.
+
+    plt.figure()
+
+    plt.plot(times, concentrations, marker="o")
+
+    plt.xlabel("Time (seconds)")
+    plt.ylabel("Concentration (mol/L)")
+
+    plt.title("Concentration Over Time")
+
+    plt.grid(True)
+
+    return Page(state, [
+        Header("Concentration Graph"),
+
+        "This graph shows how concentration changes over time.",
+
+        MatPlotLibPlot(),
+
+        Button("Calculator", "concentration_calculator"),
+
+        Button("Home", "index")
+    ])
+
+
+# ==========================================
+# 10. LEARNING CENTER (ROUTE 5)
+# ==========================================
+
+@route
+def learning_center(state: State) -> Page:
+    return Page(state, [
+        Header("Learning Center"),
+
+        Header("What is Concentration?", 2),
+
+        "Concentration measures how much of a substance "
+        "is present in a given volume.",
+
+        Header("What is Reaction Rate?", 2),
+
+        "Reaction rate measures how quickly reactants "
+        "are consumed or products are formed.",
+
+        Header("What is a Rate Constant?", 2),
+
+        "The rate constant describes the speed of a reaction "
+        "under specified conditions.",
+
+        Header("First-Order Reaction Equation", 2),
+
+        "[A]t = [A]0 * e^(-kt)",
+
+        "This equation calculates concentration over time "
+        "for a first-order reaction.",
+
+        Header("Average Reaction Rate Equation", 2),
+
+        "Rate = (Initial Concentration - Final Concentration) "
+        "/ Time Elapsed",
+
+        Button("Concentration Calculator",
+               "concentration_calculator"),
+
+        Button("Reaction Rate Calculator",
+               "reaction_rate_calculator"),
+
+        Button("Home", "index")
+    ])
+
+
+# ==========================================
+# 11. CALCULATION HISTORY (ROUTE 6)
+# ==========================================
+
+@route
+def calculation_history(state: State) -> Page:
+
+    history_items = []
+
+    # Loop through every saved Calculation instance.
+
+    for calculation in state.calculations:
+
+        history_items.append(
+            describe_calculation(calculation)
+        )
+
+    if len(state.calculations) == 0:
+        return Page(state, [
+            Header("Calculation History"),
+
+            "You have not completed any calculations yet.",
+
+            Button("Concentration Calculator",
+                   "concentration_calculator"),
+
+            Button("Reaction Rate Calculator",
+                   "reaction_rate_calculator"),
+
+            Button("Home", "index")
+        ])
+
+    return Page(state, [
+        Header("Calculation History"),
+
+        "Here are your previous calculations:",
+
+        BulletedList(history_items),
+
+        Button("Concentration Calculator",
+               "concentration_calculator"),
+
+        Button("Reaction Rate Calculator",
+               "reaction_rate_calculator"),
+
+        Button("Home", "index")
+    ])
+
+
+# ==========================================
+# 12. REACTION RATE EXAMPLES (ROUTE 7)
+# ==========================================
+
+@route
+def reaction_rate_examples(state: State) -> Page:
+    return Page(state, [
+        Header("Reaction Rate Examples"),
+
+        "Learn how to calculate average reaction rate "
+        "using these examples.",
+
+        Header("Formula", 2),
+
+        "Rate = (Initial Concentration - Final Concentration) "
+        "/ Time Elapsed",
+
+        Header("Example 1", 2),
+
+        "Initial Concentration: 0.80 mol/L",
+        "Final Concentration: 0.30 mol/L",
+        "Time Elapsed: 10 seconds",
+        "Calculation: (0.80 - 0.30) / 10",
+        "Answer: 0.05 mol/L/s",
+
+        Header("Example 2", 2),
+
+        "Initial Concentration: 1.20 mol/L",
+        "Final Concentration: 0.60 mol/L",
+        "Time Elapsed: 5 seconds",
+        "Calculation: (1.20 - 0.60) / 5",
+        "Answer: 0.12 mol/L/s",
+
+        Header("Example 3", 2),
+
+        "Initial Concentration: 2.00 mol/L",
+        "Final Concentration: 1.50 mol/L",
+        "Time Elapsed: 5 seconds",
+        "Calculation: (2.00 - 1.50) / 5",
+        "Answer: 0.10 mol/L/s",
+
+        Header("Try It Yourself", 2),
+
+        "Ready to calculate your own reaction rate?",
+
+        Button("Reaction Rate Calculator",
+               "reaction_rate_calculator"),
+
+        Button("Home", "index")
+    ])
+
+
+# ==========================================
+# 13. START WEBSITE
+# ==========================================
+
+start_server(State(
+    1.0,
+    0.2,
+    5.0,
+    0.3679,
+    0.0,
+    []
+))
+
+What the organization looks like
+Your file is now divided into three main sections:
+Section	What it contains
+Dataclasses	Stores website information
+Helper functions	Handles calculations, validation, and formatting
+Routes	Creates the actual website pages
+Helper functions you now have
+Function	What it does
+concentration_formula	Calculates final concentration
+reaction_rate_formula	Calculates average reaction rate
+valid_reaction_rate	Checks whether reaction rate inputs are valid
+describe_calculation	Formats saved calculations for history
+Assignment requirement check
+7 distinct pages
+Satisfied
+6 State fields
+Satisfied
+Second dataclass
+Satisfied
+3+ input fields
+Satisfied
+3+ meaningful if statements
+Satisfied
+Loop over Calculation instances
+Satisfied
+4+ modified State fields
+Satisfied
+A note about your environment: This version uses the documented Drafter MatPlotLibPlot() component for the graph. Matplotlib is an additional library, so make sure your course environment supports it. Drafter Documentation+1
+
+
+Also, remove from bakery import assert_equal if you are importing everything from Drafter and aren't using it separately. That should avoid the duplicate import warning you showed earlier.
+
+My suggestion: Test the website one route at a time, starting with the two calculators. That way, if something breaks, we can identify exactly which section caused it.
+
+I can help you test each route against your Bakery environment and correct any errors as they appear.
+
+what does this error mean
+This error means your website is already running, and Python is trying to start another copy using the same port (8000).
+
+The important part of the error is:
+[Errno 10048] error while attempting to bind on address
+('127.0.0.1', 8000)
+Windows only allows one application to use that address and port at a time.
+How to fix it
+I would try these steps in order:
+1. Go to your Python editor.
+2. Click the Stop/Interrupt button (usually the red stop button).
+3. Restart the Python shell if necessary.
+4. Run your entire program again.
+Most likely solution
+If that doesn't work
+- Close any other browser tabs running your Concentration Explorer website.
+- Check whether you have another Python file running a Drafter server.
+- Make sure you only have one start_server() statement at the bottom of your code.
+For your project, you should only need:
+start_server(State(
+    1.0,
+    0.2,
+    5.0,
+    0.3679,
+    0.0,
+    []
+))
+Good news: This is not a problem with your concentration calculations, reaction rate calculations, or dataclasses. It's a server startup conflict, so you shouldn't need to rewrite any of your code.
+
+how do you document and unit test a route function
+Worked for 8s
+For your Concentration Explorer project, documenting and unit testing a route function means two things:
+1. Documenting: Explaining what the route does, what information it receives, and what it returns.
+2. Unit testing: Checking that the route behaves correctly when given certain inputs.
+Since you're using the University of Delaware's Bakery/Drafter environment, I'll use the assert_equal testing approach you've been working with.
+1. How to document a route function
+The easiest way is to add a documentation comment (docstring) directly underneath the function definition.
+
+For example, your concentration calculator route:
+@route
+def concentration_calculator(state: State) -> Page:
+    """
+    Displays the concentration calculator page.
+
+    Allows users to enter an initial concentration,
+    reaction rate constant, and elapsed time.
+
+    Returns a page containing the calculator inputs
+    and navigation buttons.
+    """
+This explains:
+- What the function does.
+- What information it uses.
+- What the user can do on the page.
+- What the function returns.
+You can do this for all seven of your routes.
+2. How to unit test a route function
+The good news is that Drafter routes can be tested just like regular Python functions. You don't need to open the website or click buttons to test them. You can call the route directly and check what it returns. Drafter Documentation
+
+
+For your project, I would use three types of tests:
+- assert_equal() to test your helper functions.
+- assert_state() to test whether a route correctly changes State.
+- assert_has() to test whether a page displays the correct information.
+Example A: Test your concentration calculator
+Your route is called calculate_concentration.
+
+You could test it like this:
+# Test concentration calculation
+
+test_state = State(
+    1.0,
+    0.2,
+    5.0,
+    0.3679,
+    0.0,
+    []
+)
+
+result = calculate_concentration(
+    test_state,
+    1.0,
+    0.2,
+    5.0
+)
+
+assert_state(result, State(
+    1.0,
+    0.2,
+    5.0,
+    0.3679,
+    0.0,
+    [Calculation(
+        "Concentration",
+        1.0,
+        0.3679,
+        5.0,
+        0.3679,
+        "mol/L"
+    )]
+))
+What does this test?
+
+It checks that:
+- The initial concentration is saved.
+- The rate constant is saved.
+- The elapsed time is saved.
+- The final concentration is calculated correctly.
+- A new calculation is added to the history list.
+Example B: Test your reaction rate calculator
+# Test reaction rate calculation
+
+test_state = State(
+    1.0,
+    0.2,
+    5.0,
+    0.3679,
+    0.0,
+    []
+)
+
+result = calculate_reaction_rate(
+    test_state,
+    0.8,
+    0.3,
+    10.0
+)
+
+assert_state(result, State(
+    1.0,
+    0.2,
+    5.0,
+    0.3679,
+    0.05,
+    [Calculation(
+        "Reaction Rate",
+        0.8,
+        0.3,
+        10.0,
+        0.05,
+        "mol/L/s"
+    )]
+))
+This checks that the average reaction rate is calculated correctly and saved in the history.
+Example C: Test your homepage
+You can also test whether a route displays the correct information.
+# Test homepage
+
+test_state = State(
+    1.0,
+    0.2,
+    5.0,
+    0.3679,
+    0.0,
+    []
+)
+
+assert_has(index(test_state), "Concentration Explorer")
+
+assert_has(index(test_state), Button(
+    "Reaction Rate Calculator",
+    "reaction_rate_calculator"
+))
+This checks that your homepage contains the correct title and navigation button.
+3. Document your helper functions too
+You should document helper functions just like routes.
+
+For example:
+def reaction_rate_formula(initial: float,
+                          final: float,
+                          time: float) -> float:
+    """
+    Calculates the average reaction rate.
+
+    Parameters:
+        initial: Starting concentration.
+        final: Ending concentration.
+        time: Total elapsed time.
+
+    Returns:
+        The average reaction rate in mol/L/s.
+    """
+    return (initial - final) / time
+You can test this helper function using assert_equal:
+assert_equal(reaction_rate_formula(0.8, 0.3, 10), 0.05)
+
+assert_equal(reaction_rate_formula(1.2, 0.6, 5), 0.12)
+
+assert_equal(reaction_rate_formula(2.0, 1.5, 5), 0.10)
+These are examples of unit tests because you're checking specific inputs against expected outputs.
+4. Where should you put your tests?
+I recommend organizing your Python file like this:
+Order	Section
+1	Imports
+2	Dataclasses
+3	Helper functions
+4	Home page
+5	Concentration Calculator
+6	Reaction Rate Calculator
+7	Concentration Graph
+8	Learning Center
+9	Calculation History
+10	Reaction Rate Examples
+11	Unit tests
+12	start_server()
+Important: Put all your tests before start_server(). Otherwise, the server starts before Python reaches your tests. Drafter Documentation
+
+5. My recommendation for your assignment
+I would aim for approximately 8–10 tests throughout your project.
+
+Here are the ones I would prioritize:
+Function	What to test
+concentration_formula	Normal calculation
+concentration_formula	Zero elapsed time
+reaction_rate_formula	Normal calculation
+reaction_rate_formula	Different concentrations
+valid_reaction_rate	Valid inputs
+valid_reaction_rate	Invalid time
+calculate_concentration	State modifications
+calculate_reaction_rate	State modifications
+index	Homepage title and buttons
+calculation_history	Empty history message
+One distinction: the first six tests check helper functions, while the last four check routes or route behavior.
+
+My biggest recommendation: Start by documenting and testing your two calculator routes. They contain the most important functionality in your website, and testing them will help you catch calculation errors before submitting your project.
+
+when i go to test concentration calculator, it says that concentration formula takes 4 args when its only supposed to take three
+I think the issue is that you're mixing up your helper function and your route function. They take different numbers of arguments.
+
+You have two separate functions:
+1. Helper function: concentration_formula
+This takes 3 arguments:
+def concentration_formula(initial: float,
+                          rate: float,
+                          time: float) -> float:
+    return initial * math.exp(-rate * time)
+2. Route function: calculate_concentration
+This takes 4 arguments because it also needs the state parameter:
+@route
+def calculate_concentration(state: State,
+                            initial: float,
+                            rate: float,
+                            time_value: float) -> Page:
+3. Correct way to test them
+If you're testing the helper function, use:
+assert_equal(
+    concentration_formula(1.0, 0.2, 5.0),
+    0.36787944117144233
+)
+If you're testing the route, use:
+test_state = State(1.0, 0.2, 5.0, 0.3679, 0.0, [])
+
+result = calculate_concentration(test_state, 1.0, 0.2, 5.0)
+The important distinction:
+Function	Arguments
+concentration_formula	3
+calculate_concentration	4
+If you're still getting the error, send me the code you're using to test the concentration calculator. I can pinpoint exactly where the extra argument is coming from.
+
+do i need to place this route in front of calculate concentration
+No. You do not need to place the helper function or its test in front of calculate_concentration.
+
+I recommend organizing them like this:
+1. concentration_formula (helper function)
+2. reaction_rate_formula (helper function)
+3. valid_reaction_rate (helper function)
+4. describe_calculation (helper function)
+5. concentration_calculator (route)
+6. calculate_concentration (route)
+7. Remaining routes
+8. Unit tests
+9. start_server()
+Important distinction:
+- The helper function concentration_formula should be defined before the route that calls it.
+- The unit test for calculate_concentration should go after the route has been defined.
+You don't need to create another route just for testing.
+
+but when i call for calculate concentration to unit test concentration calculator is says calculate concentration is not defined
+That usually means Python is trying to run your unit test before it has reached the definition of calculate_concentration.
+
+You need to make sure the route is defined before you test it.
+1. Check your code order
+Your code should be organized like this:
+# Helper function
+def concentration_formula(initial, rate, time):
+    return initial * math.exp(-rate * time)
+
+
+# Concentration calculator page
+@route
+def concentration_calculator(state: State) -> Page:
+    ...
+
+
+# Calculate concentration route
+@route
+def calculate_concentration(state: State,
+                            initial: float,
+                            rate: float,
+                            time_value: float) -> Page:
+    ...
+
+
+# UNIT TEST
+test_state = State(1.0, 0.2, 5.0, 0.3679, 0.0, [])
+
+result = calculate_concentration(
+    test_state, 1.0, 0.2, 5.0
+)
+2. Check the spelling
+Make sure your function is named exactly:
+calculate_concentration
+Python is case-sensitive, so capitalization and underscores matter.
+3. Check where your unit test is located
+Your unit test should be:
+- Below the entire calculate_concentration function.
+- Above start_server().
+One question: Are you putting your unit tests directly underneath your helper functions, or at the bottom of your entire program?
+
+That will help me identify why Python isn't recognizing the route.
+
+can you generate documentation for the route functions as well as unit tests
+Absolutely. For your Concentration Explorer project, I would document all nine route functions (seven website pages and two calculation-processing routes) and create unit tests for their main functionality.
+
+I'll keep the documentation straightforward and use assert_equal for the tests, since that's a testing approach you've been working with in your course.
+1. Route documentation
+Add these docstrings directly underneath each route's def statement.
+Route 1: index
+"""
+Displays the homepage of Concentration Explorer.
+
+Provides navigation buttons that allow users to access
+the concentration calculator, reaction rate calculator,
+graph, learning center, calculation history, and examples.
+
+Parameters:
+    state: Stores the website information.
+
+Returns:
+    The homepage as a Page.
+"""
+Route 2: concentration_calculator
+"""
+Displays the concentration calculator page.
+
+Allows users to enter an initial concentration,
+reaction rate constant, and elapsed time.
+
+Parameters:
+    state: Stores the current calculator information.
+
+Returns:
+    A page containing the concentration calculator inputs.
+"""
+Route 3: calculate_concentration
+"""
+Calculates the final concentration of a reactant.
+
+Uses the initial concentration, reaction rate constant,
+and elapsed time to calculate the final concentration.
+Saves the completed calculation in the calculation history.
+
+Parameters:
+    state: Stores the website information.
+    initial: The starting concentration.
+    rate: The reaction rate constant.
+    time_value: The elapsed time.
+
+Returns:
+    A page displaying the calculation results or an error.
+"""
+Route 4: reaction_rate_calculator
+"""
+Displays the reaction rate calculator page.
+
+Allows users to enter starting concentration,
+ending concentration, and elapsed time.
+
+Parameters:
+    state: Stores the website information.
+
+Returns:
+    A page containing the reaction rate calculator inputs.
+"""
+Route 5: calculate_reaction_rate
+"""
+Calculates the average reaction rate of a reactant.
+
+Checks whether the entered values are valid,
+calculates the average reaction rate, and saves
+the calculation in the history.
+
+Parameters:
+    state: Stores the website information.
+    starting: The starting concentration.
+    ending: The ending concentration.
+    reaction_time: The elapsed time.
+
+Returns:
+    A page displaying the reaction rate or an error.
+"""
+Route 6: concentration_graph
+"""
+Creates a graph showing concentration changes over time.
+
+Uses the initial concentration, rate constant,
+and elapsed time to generate concentration values.
+
+Parameters:
+    state: Stores the calculator information.
+
+Returns:
+    A page displaying the concentration graph.
+"""
+Route 7: learning_center
+"""
+Displays educational information about chemical reactions.
+
+Explains concentration, reaction rate, rate constants,
+and the equations used by the calculators.
+
+Parameters:
+    state: Stores the website information.
+
+Returns:
+    A page containing chemistry explanations.
+"""
+Route 8: calculation_history
+"""
+Displays previously completed calculations.
+
+Uses a loop to go through the Calculation instances
+stored in the calculations list.
+
+Parameters:
+    state: Stores the website information and calculation history.
+
+Returns:
+    A page displaying previous calculations or an empty
+    history message.
+"""
+Route 9: reaction_rate_examples
+"""
+Displays examples of average reaction rate calculations.
+
+Provides three worked examples that demonstrate
+how to calculate average reaction rate.
+
+Parameters:
+    state: Stores the website information.
+
+Returns:
+    A page containing reaction rate examples.
+"""
+2. Unit tests for your helper functions
+These should go after your helper function definitions.
+Test 1: concentration_formula
+assert_equal(
+    concentration_formula(1.0, 0.2, 5.0),
+    0.36787944117144233
+)
+
+assert_equal(
+    concentration_formula(2.0, 0.1, 10.0),
+    0.7357588823428847
+)
+Test 2: reaction_rate_formula
+assert_equal(
+    reaction_rate_formula(0.8, 0.3, 10),
+    0.05
+)
+
+assert_equal(
+    reaction_rate_formula(1.2, 0.6, 5),
+    0.12
+)
+Test 3: valid_reaction_rate
+assert_equal(valid_reaction_rate(0.8, 0.3, 10), True)
+
+assert_equal(valid_reaction_rate(0.8, 0.3, 0), False)
+
+assert_equal(valid_reaction_rate(0.8, 1.0, 10), False)
+3. Unit tests for your route functions
+These should go after all your route definitions and before start_server().
+Test 4: calculate_concentration
+test_state = State(1.0, 0.2, 5.0, 0.0, 0.0, [])
+
+result = calculate_concentration(
+    test_state, 1.0, 0.2, 5.0
+)
+
+assert_equal(
+    round(test_state.final_concentration, 4),
+    0.3679
+)
+
+assert_equal(len(test_state.calculations), 1)
+This checks that the concentration is calculated correctly and that the calculation is saved.
+Test 5: calculate_reaction_rate
+test_state = State(1.0, 0.2, 5.0, 0.0, 0.0, [])
+
+result = calculate_reaction_rate(
+    test_state, 0.8, 0.3, 10.0
+)
+
+assert_equal(
+    test_state.average_reaction_rate,
+    0.05
+)
+
+assert_equal(len(test_state.calculations), 1)
+This checks that the reaction rate is correct and that the calculation is added to history.
+Test 6: index
+test_state = State(1.0, 0.2, 5.0, 0.0, 0.0, [])
+
+assert_has(
+    index(test_state),
+    "Concentration Explorer"
+)
+This checks that your homepage displays its correct title.
+Test 7: calculation_history
+test_state = State(1.0, 0.2, 5.0, 0.0, 0.0, [])
+
+assert_has(
+    calculation_history(test_state),
+    "You have not completed any calculations yet."
+)
+This tests what happens when the user has no saved calculations.
+
+For the remaining display routes, you can add similar page-content tests if your course's testing tools support checking text within a returned Page.
+4. Where everything should go in your Python file
+This is the order I recommend:
+Order	Section
+1	Imports
+2	Calculation dataclass
+3	State dataclass
+4	Helper functions
+5	Helper function unit tests
+6	index
+7	concentration_calculator
+8	calculate_concentration
+9	reaction_rate_calculator
+10	calculate_reaction_rate
+11	concentration_graph
+12	learning_center
+13	calculation_history
+14	reaction_rate_examples
+15	Route unit tests
+16	start_server()
+Important notes:
+- If you haven't already imported the testing functions, you may need from bakery import assert_equal, assert_has, depending on your course environment.
+- assert_equal tests whether two values match.
+- assert_has checks whether a returned page contains specified content.
+- The route tests call the route functions directly; they don't need to start the website.
+- Run your tests before starting the server.
+My recommendation: Start with the seven tests above. They cover your two main calculators, your helper functions, and your homepage/history behavior. They're a good foundation without making your project unnecessarily complicated.
