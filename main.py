@@ -487,7 +487,7 @@ def learning_center(state: State) -> Page:
 
 @route
 def calculation_history(state: State) -> Page:
-   '''
+    '''
     Displays previously completed calculations.
 
     parameters:
@@ -496,11 +496,9 @@ def calculation_history(state: State) -> Page:
     returns:
         A page showing the list of previous calculations
     '''
-
     history_items = []
 
     for calculation in state.calculations:
-
         history_items.append(
             describe_calculation(calculation)
         )
@@ -508,31 +506,18 @@ def calculation_history(state: State) -> Page:
     if len(state.calculations) == 0:
         return Page(state, [
             Header("Calculation History"),
-
             "You have not completed any calculations yet.",
-
-            Button("Concentration Calculator",
-                   "concentration_calculator"),
-
-            Button("Reaction Rate Calculator",
-                   "reaction_rate_calculator"),
-
+            Button("Concentration Calculator", "concentration_calculator"),
+            Button("Reaction Rate Calculator", "reaction_rate_calculator"),
             Button("Home", "index")
         ])
 
     return Page(state, [
         Header("Calculation History"),
-
         "Here are your previous calculations:",
-
         BulletedList(history_items),
-
-        Button("Concentration Calculator",
-               "concentration_calculator"),
-
-        Button("Reaction Rate Calculator",
-               "reaction_rate_calculator"),
-
+        Button("Concentration Calculator", "concentration_calculator"),
+        Button("Reaction Rate Calculator", "reaction_rate_calculator"),
         Button("Home", "index")
     ])
 
