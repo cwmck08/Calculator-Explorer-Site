@@ -562,49 +562,43 @@ def reaction_rate_examples(state: State) -> Page:
     returns:
         A page containing worked reaction rate examples
     '''
-    
     return Page(state, [
         Header("Reaction Rate Examples"),
 
-        "Learn how to calculate average reaction rate "
-        "using these examples.",
+        "Learn how to calculate average reaction rate with these step-by-step examples.",
 
         Header("Formula", 2),
-
-        "Rate = (Initial Concentration - Final Concentration) "
-        "/ Time Elapsed",
+        "Rate = (Initial Concentration − Final Concentration) / Time Elapsed",
+        "Units: mol/L/s (or mol·L⁻¹·s⁻¹)",
 
         Header("Example 1", 2),
-
-        "Initial Concentration: 0.80 mol/L",
-        "Final Concentration: 0.30 mol/L",
-        "Time Elapsed: 10 seconds",
-        "Calculation: (0.80 - 0.30) / 10",
-        "Answer: 0.05 mol/L/s",
+        "Initial Concentration:  0.80 mol/L",
+        "Final Concentration:    0.30 mol/L",
+        "Time Elapsed:           10 seconds",
+        "",
+        "Calculation:  (0.80 − 0.30) / 10",
+        "Answer:       0.05 mol/L/s",
 
         Header("Example 2", 2),
-
-        "Initial Concentration: 1.20 mol/L",
-        "Final Concentration: 0.60 mol/L",
-        "Time Elapsed: 5 seconds",
-        "Calculation: (1.20 - 0.60) / 5",
-        "Answer: 0.12 mol/L/s",
+        "Initial Concentration:  1.20 mol/L",
+        "Final Concentration:    0.60 mol/L",
+        "Time Elapsed:           5 seconds",
+        "",
+        "Calculation:  (1.20 − 0.60) / 5",
+        "Answer:       0.12 mol/L/s",
 
         Header("Example 3", 2),
-
-        "Initial Concentration: 2.00 mol/L",
-        "Final Concentration: 1.50 mol/L",
-        "Time Elapsed: 5 seconds",
-        "Calculation: (2.00 - 1.50) / 5",
-        "Answer: 0.10 mol/L/s",
+        "Initial Concentration:  2.00 mol/L",
+        "Final Concentration:    1.50 mol/L",
+        "Time Elapsed:           5 seconds",
+        "",
+        "Calculation:  (2.00 − 1.50) / 5",
+        "Answer:       0.10 mol/L/s",
 
         Header("Try It Yourself", 2),
-
         "Ready to calculate your own reaction rate?",
 
-        Button("Reaction Rate Calculator",
-               "reaction_rate_calculator"),
-
+        Button("Go to Reaction Rate Calculator", "reaction_rate_calculator"),
         Button("Home", "index")
     ])
 
