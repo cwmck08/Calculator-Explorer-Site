@@ -275,25 +275,31 @@ def calculate_concentration(state: State, initial: float, rate: float, time_valu
 @route
 def reaction_rate_calculator(state: State) -> Page:
     '''
-    Displays the reaction rate calculator page
+    Displays the reaction rate calculator page.
 
-    User enters starting concentration, ending concentration, and elapsed time
+    User enters starting concentration, ending concentration, and elapsed time.
 
     parameters:
-    state(State): stores website information
+        state (State): stores website information
 
     returns:
-    A page containing reaction rate calculator input
+        A page containing the reaction rate calculator inputs
     '''
     return Page(state, [
         Header("Reaction Rate Calculator"),
 
-        TextBox("Starting Concentration (mol/L)", "starting_concentration"),
-TextBox("Ending Concentration (mol/L)", "ending_concentration"),
-TextBox("Reaction Time (seconds)", "reaction_time"),
+        "Calculate the average reaction rate of a reactant.",
 
-        Button("Calculate Reaction Rate",
-               "calculate_reaction_rate"),
+        "\n Starting Concentration (mol/L):",
+        TextBox("starting_concentration", state.initial_concentration, "number"),
+
+        "\n Ending Concentration (mol/L):",
+        TextBox("ending_concentration", state.final_concentration, "number"),
+
+        "\n Reaction Time (seconds):",
+        TextBox("reaction_time", state.elapsed_time, "number"),
+
+        Button("Calculate Reaction Rate", "calculate_reaction_rate"),
 
         Button("Home", "index")
     ])
