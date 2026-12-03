@@ -105,15 +105,28 @@ assert_equal(valid_reaction_rate(0.8, 0.3, -2.0), False)
 
 def describe_calculation(calculation: Calculation) -> str:
     '''
-    Creates a readable description of a saved calculation for the history page
-    
+    Creates a readable description of a saved calculation for the history page.
+
     parameters:
         calculation (Calculation): A previously completed calculation
-    
+
     returns:
-        str: A string containing the calculation type, rounded result, and units
+        str: A detailed string containing the calculation type, inputs, result, and units
     '''
-    return (calculation.calculation_type + ": " + str(round(calculation.result, 4)) + " " + calculation.units)
+    if calculation.calculation_type == "Concentration":
+        return (
+            f"Concentration: "
+            f"Initial = {calculation.initial_concentration} mol/L, "
+            f"Time = {calculation.time} s → "
+            f"Final = {round(calculation.result, 4)} mol/L"
+        )
+    else:  # Reaction Rate
+        return (
+            f"Reaction Rate: "
+            f"{calculation.initial_concentration} → {calculation.final_concentration} mol/L "
+            f"in {calculation.time} s → "
+            f"{round(calculation.result, 4)} mol/L/s"
+        )
 
 @route
 def index(state: State) -> Page:
